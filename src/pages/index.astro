@@ -23,8 +23,8 @@ import { withBase } from '../utils/paths';
       </div>
       <div class="hero-art" aria-hidden="true">
         <img class="hero-plum" src={withBase('assets/publishing/plum-watermark.png')} width="400" height="664" alt="" />
-        {upcomingGames.map((game, index) => (
-          <img class={`hero-game hero-game-${index + 1}`} src={withBase(game.art)} width="800" height="374" alt="" />
+        {[...apps, ...upcomingGames].map((product, index) => (
+          <img class={`hero-icon hero-icon-${index + 1}`} src={withBase(product.icon)} width="240" height="240" alt="" />
         ))}
         {books.map((book, index) => (
           <img class={`hero-book hero-book-${index + 1}`} src={withBase(book.cover)} width="960" height="960" alt="" />
