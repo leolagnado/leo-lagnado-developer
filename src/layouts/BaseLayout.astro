@@ -10,13 +10,13 @@ interface Props {
 }
 
 const {
-  title = 'Leonardo Mathiazzi Lagnado',
-  description = 'Independent mobile apps for learning, accessibility, and everyday utility.',
+  title = 'Pepper Plum Publishing',
+  description = 'Illustrated children’s books and independent mobile apps from Pepper Plum Publishing.',
 } = Astro.props;
 
-const pageTitle = title === 'Leonardo Mathiazzi Lagnado'
+const pageTitle = title === 'Pepper Plum Publishing'
   ? title
-  : `${title} | Leonardo Mathiazzi Lagnado`;
+  : `${title} | Pepper Plum Publishing`;
 ---
 
 <!doctype html>
@@ -25,9 +25,9 @@ const pageTitle = title === 'Leonardo Mathiazzi Lagnado'
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width" />
     <meta name="description" content={description} />
-    <meta name="color-scheme" content="dark" />
-    <meta name="theme-color" content="#080808" />
-    <link rel="icon" type="image/svg+xml" href={withBase('favicon.svg')} />
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#fcf7f2" />
+    <link rel="icon" type="image/png" href={withBase('assets/publishing/favicon.png')} />
     <title>{pageTitle}</title>
   </head>
   <body>

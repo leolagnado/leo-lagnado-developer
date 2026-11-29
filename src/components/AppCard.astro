@@ -5,15 +5,14 @@ import { withBase } from '../utils/paths';
 
 interface Props {
   app: App;
-  index: number;
 }
 
-const { app, index } = Astro.props;
+const { app } = Astro.props;
 ---
 
-<article class={`app-card accent-${app.accent}`} style={`--card-delay: ${index * 90}ms`}>
+<article class="app-card">
   <div class="app-card-top">
-    <img class="app-icon" src={withBase(app.icon)} alt={`${app.name} app icon`} width="104" height="104" loading="lazy" />
+    <img class="app-icon" src={withBase(app.icon)} alt="" width="104" height="104" loading="lazy" />
     <div class="platform-list" aria-label="Platforms">
       {app.platforms.map((platform) => <span class="platform-pill">{platform}</span>)}
     </div>
@@ -30,7 +29,8 @@ const { app, index } = Astro.props;
           {link.label}
         </span>
       ) : (
-        <a class="button button-store" href={link.href} target="_blank" rel="noreferrer">
+        <a class="button button-store" href={link.href}
+            aria-label={`${app.name} on ${link.label}`} target="_blank" rel="noreferrer">
           {link.store === 'ios' ? <Apple size={15} aria-hidden="true" /> : <Bot size={15} aria-hidden="true" />}
           {link.label}
           <ExternalLink size={15} aria-hidden="true" />
