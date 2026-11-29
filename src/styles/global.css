@@ -116,9 +116,9 @@ h3 { margin: 0; font-size: clamp(1.15rem, 2vw, 1.55rem); }
 .hero-plum { --travel: 9rem; width: 66%; top: -30%; right: -12%; --angle: 29deg; }
 .book-object {
   position: relative;
-  padding: 0 .4rem .18rem 0;
+  padding: 0 .22rem .09rem 0;
   border-radius: .2rem .24rem .24rem .2rem;
-  background: repeating-linear-gradient(0deg, #f7f0e4 0 1px, #cfc2ae 1px 2px);
+  background: #eadfd0;
   box-shadow: 0 .85rem 1.5rem -.55rem #34203866;
 }
 .book-object img {
@@ -129,10 +129,10 @@ h3 { margin: 0; font-size: clamp(1.15rem, 2vw, 1.55rem); }
 .book-object::after {
   content: '';
   position: absolute;
-  inset: 0 auto .18rem 0;
-  width: .65rem;
+  inset: 0 auto .09rem 0;
+  width: .45rem;
   border-radius: .2rem 0 0 .2rem;
-  background: linear-gradient(90deg, #24162955, #fff4 42%, #24162933 65%, transparent);
+  background: linear-gradient(90deg, #24162935, #fff2 44%, #24162918 72%, transparent);
   pointer-events: none;
 }
 .hero-book { position: absolute; z-index: 2; width: 29%; }
