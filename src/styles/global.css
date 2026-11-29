@@ -64,6 +64,8 @@ button { font: inherit; }
   min-height: clamp(27rem, 43vw, 42rem);
 }
 .hero-copy { z-index: 2; padding-block: 2rem; }
+.hero-copy h1 { font-size: clamp(2.75rem, 5.25vw, 5.2rem); }
+.hero-copy p { max-width: 33ch; margin: 1rem 0 0; color: var(--muted); font-size: clamp(1rem, 1.45vw, 1.18rem); }
 h1, h2, h3 { color: var(--plum-dark); letter-spacing: -.045em; line-height: 1.05; }
 h1 { margin: 0; font-size: clamp(3.4rem, 7.3vw, 7.1rem); }
 h2 { margin: 0; font-size: clamp(2.1rem, 4.5vw, 4.1rem); }
