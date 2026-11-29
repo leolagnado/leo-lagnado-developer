@@ -1,7 +1,7 @@
 ---
 import { ArrowRight, ArrowUpRight } from '@lucide/astro';
 import AppCard from '../components/AppCard.astro';
-import ContactReveal from '../components/ContactReveal.astro';
+import ContactForm from '../components/ContactForm.astro';
 import { apps } from '../data/apps';
 import { books } from '../data/books';
 import BaseLayout from '../layouts/BaseLayout.astro';
@@ -66,7 +66,7 @@ import { withBase } from '../utils/paths';
         <h2 id="contact-title">Support and inquiries</h2>
         <p>Contact us for app support, privacy questions, or legal inquiries.</p>
       </div>
-      <ContactReveal />
+      <ContactForm />
     </div>
   </section>
 </BaseLayout>

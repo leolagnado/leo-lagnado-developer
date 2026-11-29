@@ -70,7 +70,7 @@ h1, h2, h3 { color: var(--plum-dark); letter-spacing: -.045em; line-height: 1.05
 h1 { margin: 0; font-size: clamp(3.4rem, 7.3vw, 7.1rem); }
 h2 { margin: 0; font-size: clamp(2.1rem, 4.5vw, 4.1rem); }
 h3 { margin: 0; font-size: clamp(1.15rem, 2vw, 1.55rem); }
-.hero-actions, .contact-actions, .app-actions { display: flex; gap: .65rem; flex-wrap: wrap; }
+.hero-actions, .app-actions { display: flex; gap: .65rem; flex-wrap: wrap; }
 .hero-actions { margin-top: 2rem; }
 .button {
   display: inline-flex;
@@ -170,10 +170,6 @@ h3 { margin: 0; font-size: clamp(1.15rem, 2vw, 1.55rem); }
   border-radius: 1.5rem;
   background: var(--paper-muted);
 }
-.contact-reveal { max-width: 100%; }
-.email-value { overflow-wrap: anywhere; user-select: all; font-weight: 650; }
-.copy-status { font-size: .9rem; color: var(--muted); }
-.copy-status:empty { margin: 0; }
 [hidden] { display: none !important; }
 
 .site-footer { border-top: 1px solid var(--rule); color: var(--muted); font-size: .9rem; }
