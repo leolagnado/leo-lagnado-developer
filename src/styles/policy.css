@@ -1,0 +1,168 @@
+.policy-document-flow {
+  --policy-accent: #284f83;
+  --policy-accent-soft: rgba(47, 111, 193, 0.12);
+  width: min(100%, 900px);
+  margin-inline: auto;
+  color: var(--text);
+}
+
+.policy-accent-coral {
+  --policy-accent: #9e3e35;
+  --policy-accent-soft: rgba(255, 136, 116, 0.1);
+}
+
+.policy-accent-gold {
+  --policy-accent: #805008;
+  --policy-accent-soft: rgba(243, 175, 72, 0.1);
+}
+
+.policy-accent-violet {
+  --policy-accent: #59418f;
+  --policy-accent-soft: rgba(130, 170, 255, 0.1);
+}
+
+.policy-accent-blue {
+  --policy-accent: #275a98;
+  --policy-accent-soft: rgba(94, 156, 255, 0.1);
+}
+
+.policy-app-title {
+  margin: 0 0 4px;
+  color: var(--policy-accent);
+  font-size: clamp(1.05rem, 2.2vw, 1.5rem);
+  font-weight: 750;
+  letter-spacing: -0.02em;
+  text-align: center;
+}
+
+.policy-document-title {
+  margin: 0;
+  color: var(--text);
+  font-size: clamp(1.75rem, 4vw, 3rem);
+  font-weight: 530;
+  letter-spacing: -0.025em;
+  line-height: 1.14;
+}
+
+.policy-app-title + .policy-document-title {
+  color: var(--policy-accent);
+  font-size: clamp(1.55rem, 3.2vw, 2.35rem);
+  font-weight: 760;
+  text-align: center;
+}
+
+.policy-document-title + .policy-document-title {
+  margin-top: -2px;
+}
+
+.policy-meta {
+  margin: 8px 0 24px;
+  color: var(--muted);
+  font-size: 0.88rem;
+  font-style: italic;
+}
+
+.policy-app-title ~ .policy-meta {
+  text-align: center;
+}
+
+.policy-summary-title {
+  margin: 8px 0 0;
+  padding: 15px 18px 8px;
+  border: 1px solid color-mix(in srgb, var(--policy-accent) 35%, transparent);
+  border-bottom: 0;
+  border-radius: 8px 8px 0 0;
+  background: var(--policy-accent-soft);
+  color: var(--policy-accent);
+  font-size: 1.02rem;
+  line-height: 1.25;
+}
+
+.policy-summary-title + .policy-list {
+  margin-top: 0;
+  padding: 8px 18px 14px;
+  border: 1px solid color-mix(in srgb, var(--policy-accent) 35%, transparent);
+  border-top: 0;
+  border-radius: 0 0 8px 8px;
+  background: var(--policy-accent-soft);
+}
+
+.policy-section-heading {
+  margin: 27px 0 8px;
+  color: var(--policy-accent);
+  font-size: clamp(1.07rem, 2.2vw, 1.42rem);
+  font-weight: 720;
+  letter-spacing: -0.018em;
+  line-height: 1.24;
+}
+
+.policy-divider {
+  margin: 32px 0 7px;
+  padding-top: 22px;
+  border-top: 2px solid color-mix(in srgb, var(--policy-accent) 45%, transparent);
+  color: var(--policy-accent);
+  font-size: clamp(1.65rem, 4vw, 2.45rem);
+  line-height: 1.12;
+  text-align: center;
+}
+
+.policy-paragraph {
+  margin: 0 0 10px;
+  color: var(--text);
+  font-size: clamp(0.82rem, 1.55vw, 0.98rem);
+  line-height: 1.58;
+}
+
+.policy-list {
+  display: grid;
+  gap: 8px;
+  margin: 4px 0 12px;
+  padding: 0;
+  list-style: none;
+}
+
+.policy-list li {
+  color: var(--text);
+  font-size: clamp(0.8rem, 1.5vw, 0.94rem);
+  line-height: 1.5;
+}
+
+.policy-address {
+  display: grid;
+  gap: 2px;
+  width: fit-content;
+  margin: 2px 0 15px 20px;
+  padding: 13px 17px;
+  border-left: 3px solid var(--policy-accent);
+  border-radius: 0 7px 7px 0;
+  background: var(--policy-accent-soft);
+  color: var(--text);
+  font-size: 0.9rem;
+  font-style: normal;
+  line-height: 1.45;
+}
+
+.policy-table {
+  margin: 9px 0 18px;
+  padding: 15px;
+  overflow-x: auto;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  background:
+    linear-gradient(var(--policy-accent-soft) 0 2.35rem, transparent 2.35rem),
+    #fff;
+  color: var(--text);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  font-size: clamp(0.56rem, 1.15vw, 0.72rem);
+  line-height: 1.42;
+  tab-size: 4;
+}
+
+.policy-footer {
+  display: none;
+}
+
+@media (max-width: 680px) {
+  .policy-address { margin-left: 0; }
+  .policy-table { font-size: .72rem; }
+}

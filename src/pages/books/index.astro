@@ -1,0 +1,57 @@
+---
+import { ArrowUpRight } from '@lucide/astro';
+import { books } from '../../data/books';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { withBase } from '../../utils/paths';
+---
+
+<BaseLayout title="Books" description="Explore the illustrated children’s books from Pepper Plum Publishing.">
+  <section class="container books-section" aria-labelledby="books-title">
+    <h1 id="books-title">Books</h1>
+    <div class="book-grid">
+      {books.map((book) => (
+        <article class="book-card">
+          <img class="book-cover" src={withBase(book.cover)} width="600" height="960" alt="" />
+          <div class="book-copy">
+            <h2>{book.title}</h2>
+            <p class="book-byline">Celina Lagnado and Leo Lagnado</p>
+            <p>{book.description}</p>
+            <a class="button button-secondary" href={book.barnesAndNobleUrl} data-indigo-url={book.indigoUrl} data-book-title={book.title} aria-label={`Find ${book.title} at Barnes & Noble`}>
+              <span data-retailer>Barnes &amp; Noble</span> <ArrowUpRight size={17} aria-hidden="true" />
+            </a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  async function localizeBookLinks() {
+    try {
+      const response = await fetch('https://api.country.is/', {
+        credentials: 'omit',
+        referrerPolicy: 'no-referrer',
+        signal: AbortSignal.timeout(2500),
+      });
+      if (!response.ok) return;
+
+      const { country } = await response.json();
+      if (country !== 'CA') return;
+
+      for (const link of document.querySelectorAll<HTMLAnchorElement>('[data-indigo-url]')) {
+        const label = link.querySelector('[data-retailer]');
+        const { indigoUrl, bookTitle } = link.dataset;
+        if (!label || !indigoUrl || !bookTitle) continue;
+
+        link.href = indigoUrl;
+        label.textContent = 'Indigo';
+        link.setAttribute('aria-label', `Find ${bookTitle} at Indigo`);
+      }
+    } catch {
+      // The static Barnes & Noble links remain available if the lookup fails.
+    }
+  }
+
+  void localizeBookLinks();
+</script>

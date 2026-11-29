@@ -1,82 +1,97 @@
 ---
-import { ArrowDown, MapPin, ShieldCheck } from '@lucide/astro';
+import { ArrowRight, ArrowUpRight } from '@lucide/astro';
 import AppCard from '../components/AppCard.astro';
 import ContactReveal from '../components/ContactReveal.astro';
 import { apps } from '../data/apps';
+import { books } from '../data/books';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { withBase } from '../utils/paths';
 ---
 
 <BaseLayout>
-  <section class="hero">
-    <div class="hero-glow hero-glow-one" aria-hidden="true"></div>
-    <div class="hero-glow hero-glow-two" aria-hidden="true"></div>
+  <section class="hero" aria-labelledby="home-title">
     <div class="container hero-grid">
       <div class="hero-copy">
-        <p class="eyebrow">Indie Developer</p>
-        <h1>Leonardo Mathiazzi Lagnado</h1>
-        <p class="hero-tagline">Independent mobile apps for learning, accessibility, and everyday utility.</p>
-        <p class="hero-location"><MapPin size={18} aria-hidden="true" />Based in Toronto, Ontario, Canada.</p>
+        <h1 id="home-title">More wonder.<br />More clarity.</h1>
+        <p>Illustrated children’s books and independent apps for learning, accessibility, and everyday life.</p>
         <div class="hero-actions">
-          <a class="button button-primary" href="#apps">View apps<ArrowDown size={18} aria-hidden="true" /></a>
+          <a class="button button-primary" href={withBase('books/')}>Books <ArrowRight size={20} aria-hidden="true" /></a>
+          <a class="button button-soft" href="#apps">Software <ArrowRight size={20} aria-hidden="true" /></a>
         </div>
       </div>
-      <div class="hero-icons" aria-label="Developer app icons">
+      <div class="hero-art" aria-hidden="true">
+        <img class="hero-plum" src={withBase('assets/publishing/plum-watermark.png')} width="400" height="664" alt="" />
+        {books.map((book, index) => (
+          <img class={`hero-book hero-book-${index + 1}`} src={withBase(book.cover)} width="600" height="960" alt="" />
+        ))}
         {apps.map((app, index) => (
-          <div class={`hero-icon-wrap hero-icon-${index + 1}`}>
-            <span class={`icon-halo accent-${app.accent}`} aria-hidden="true"></span>
-            <img src={withBase(app.icon)} alt={`${app.name} app icon`} width="150" height="150" />
-          </div>
+          <img class={`hero-icon hero-icon-${index + 1}`} src={withBase(app.icon)} width="240" height="240" alt="" />
         ))}
       </div>
     </div>
   </section>
 
-  <section class="section apps-section" id="apps" aria-labelledby="apps-title">
-    <div class="container">
-      <div class="section-heading">
-        <p class="eyebrow">Mobile apps</p>
-        <h2 id="apps-title">Focused tools, thoughtfully built</h2>
-        <p>Discover thoughtful mobile tools built to support learning, accessibility, and the small tasks that shape everyday life.</p>
-      </div>
-      <div class="app-grid">
-        {apps.map((app, index) => <AppCard app={app} index={index} />)}
-      </div>
+  <section class="section container" id="apps" aria-labelledby="apps-title">
+    <div class="section-heading">
+      <h2 id="apps-title">Software</h2>
+      <p>Independent mobile apps for learning, accessibility, and everyday utility.</p>
+    </div>
+    <div class="app-grid">
+      {apps.map((app) => <AppCard app={app} />)}
     </div>
   </section>
 
   <section class="section legal-overview" id="legal" aria-labelledby="legal-title">
     <div class="container legal-overview-grid">
-      <div class="section-heading legal-copy">
-        <p class="eyebrow"><ShieldCheck size={16} aria-hidden="true" />Clear and accessible</p>
+      <div class="section-heading">
         <h2 id="legal-title">Legal policies</h2>
-        <p>Complete library of legal documents.</p>
+        <p>Privacy policies, terms, and safety notices for our apps.</p>
       </div>
-      <div class="legal-card-list">
+      <ul class="legal-card-list">
         {apps.map((app) => (
-          <a class="legal-card" href={withBase(app.legalPath)}>
-            <img src={withBase(app.icon)} alt="" width="48" height="48" loading="lazy" />
-            <span>
-              <strong>{app.name} Legal Policy</strong>
-              <small></small>
-            </span>
-            <ArrowDown class="rotate-link-icon" size={18} aria-hidden="true" />
-          </a>
+          <li>
+            <a href={withBase(app.legalPath)}>
+              <span>{app.name} Legal Policy</span>
+              <ArrowUpRight size={18} aria-hidden="true" />
+            </a>
+          </li>
         ))}
-      </div>
+      </ul>
     </div>
   </section>
 
-  <section class="section contact-section" id="contact" aria-labelledby="contact-title">
-    <div class="container">
-      <div class="contact-panel">
-        <div class="contact-copy">
-          <p class="eyebrow">Developer contact</p>
-          <h2 id="contact-title">Support and inquiries</h2>
-          <p>For support, privacy questions, or legal inquiries, use the contact email below.</p>
-        </div>
-        <ContactReveal />
+  <section class="section container" id="contact" aria-labelledby="contact-title">
+    <div class="contact-panel">
+      <div class="section-heading">
+        <h2 id="contact-title">Support and inquiries</h2>
+        <p>Contact us for app support, privacy questions, or legal inquiries.</p>
       </div>
+      <ContactReveal />
     </div>
   </section>
 </BaseLayout>
+
+<script>
+  const hero = document.querySelector<HTMLElement>('.hero');
+
+  if (hero) {
+    const motion = window.matchMedia('(prefers-reduced-motion: no-preference)');
+    let frame: number | undefined;
+
+    function update() {
+      if (!hero || frame !== undefined || !motion.matches) return;
+
+      frame = window.requestAnimationFrame(() => {
+        const { top, height } = hero.getBoundingClientRect();
+        const progress = Math.min(1, Math.max(0, (hero.offsetTop - top) / height));
+        hero.style.setProperty('--hero-progress', String(progress));
+        frame = undefined;
+      });
+    }
+
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    motion.addEventListener('change', update);
+    update();
+  }
+</script>

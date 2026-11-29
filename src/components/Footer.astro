@@ -1,10 +1,13 @@
 ---
-import { MapPin } from '@lucide/astro';
+import { withBase } from '../utils/paths';
 ---
 
 <footer class="site-footer">
   <div class="container footer-inner">
-    <p>Published by LEONARDO MATHIAZZI LAGNADO, sole owner and independent developer.</p>
-    <p class="footer-location"><MapPin size={15} aria-hidden="true" />Toronto, Ontario, Canada.</p>
+    <span>Pepper Plum Publishing · Toronto, Canada</span>
+    <div>
+      <a href={`${withBase()}#legal`}>Legal</a>
+      <a href={`${withBase()}#contact`}>Contact</a>
+    </div>
   </div>
 </footer>

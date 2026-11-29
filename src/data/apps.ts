@@ -21,7 +21,7 @@ export const apps: App[] = [
     description:
       'Practical tools and resources designed to support neurodivergent users, families, and caregivers.',
     platforms: ['iOS', 'Android'],
-    icon: 'assets/icons/neurohub.png',
+    icon: 'assets/publishing/neurohub.webp',
     accent: 'coral',
     storeLinks: [
       {
@@ -43,7 +43,7 @@ export const apps: App[] = [
     description:
       'A child-friendly educational game that helps children practise fractions through playful pizza-building activities.',
     platforms: ['iOS', 'Android'],
-    icon: 'assets/icons/peko.jpg',
+    icon: 'assets/publishing/peko.webp',
     accent: 'gold',
     storeLinks: [
       {
@@ -65,7 +65,7 @@ export const apps: App[] = [
     description:
       'An iPhone app that helps turn confusing photo filenames into clear, useful names using on-device AI.',
     platforms: ['iOS'],
-    icon: 'assets/icons/photoname.png',
+    icon: 'assets/publishing/photoname.webp',
     accent: 'violet',
     storeLinks: [
       {
@@ -82,7 +82,7 @@ export const apps: App[] = [
     description:
       'Private, on-device AI transcription for recordings, imported audio, and videos, with searchable history and TXT, PDF, or SRT export.',
     platforms: ['iOS'],
-    icon: 'assets/icons/clearscribe.png',
+    icon: 'assets/publishing/clearscribe.webp',
     accent: 'blue',
     storeLinks: [
       {
@@ -99,7 +99,7 @@ export const apps: App[] = [
     description:
       'Private financial clarity, on your device. Bring upcoming bills, planned spending, and projected cash flow into one view. Tersa pairs a robust financial engine with private, local AI, giving you a clearer view of your money without sacrificing control.',
     platforms: ['iOS'],
-    icon: 'assets/icons/tersa.png',
+    icon: 'assets/publishing/tersa.webp',
     accent: 'gold',
     storeLinks: [
       {
