@@ -26,3 +26,10 @@ The workflow in `.github/workflows/deploy.yml` builds and deploys every push to 
 - Peko’s Fraction Pizzeria Google Play URL is pending.
 - PhotoName App Store URL is pending.
 - QuietScript App Store URL is pending.
+
+## Contact form
+
+Set the repository Actions variable `PUBLIC_FORMSPREE_FORM_ID` to the ID after
+`https://formspree.io/f/` in the contact form's endpoint. Set the same
+environment variable for local builds or previews. Configure the recipient and
+spam filtering in Formspree.

@@ -1,0 +1,86 @@
+---
+const formId = import.meta.env.PUBLIC_FORMSPREE_FORM_ID;
+
+if (!formId || !/^[a-z0-9]+$/i.test(formId)) {
+  throw new Error('Set PUBLIC_FORMSPREE_FORM_ID to the Formspree form ID before building.');
+}
+---
+
+<form class="contact-form" data-contact-form action={`https://formspree.io/f/${formId}`} method="post">
+  <label for="contact-email">Your email</label>
+  <input id="contact-email" name="email" type="email" autocomplete="email" required />
+
+  <label for="contact-message">Message</label>
+  <textarea id="contact-message" name="message" rows="5" required></textarea>
+
+  <div hidden>
+    <label for="contact-gotcha">Leave this field empty</label>
+    <input id="contact-gotcha" type="text" name="_gotcha" tabindex="-1" autocomplete="off" />
+  </div>
+
+  <button class="button button-primary" type="submit">Send message</button>
+  <p role="status" data-contact-status></p>
+</form>
+
+<style>
+  .contact-form {
+    display: grid;
+    flex: 1 1 22rem;
+    gap: .5rem;
+    max-width: 34rem;
+    min-width: 0;
+  }
+
+  label { font-weight: 650; }
+
+  input, textarea {
+    box-sizing: border-box;
+    width: 100%;
+    border: 1px solid var(--plum);
+    border-radius: .65rem;
+    padding: .65rem .8rem;
+    color: var(--text);
+    background: var(--paper);
+    font: inherit;
+    margin-bottom: .5rem;
+  }
+
+  textarea { resize: vertical; }
+  button { justify-self: start; }
+  button:disabled { opacity: .7; cursor: wait; }
+  [role="status"] { margin: .25rem 0 0; }
+  [role="status"]:empty { margin: 0; }
+</style>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-contact-form]');
+  const button = form?.querySelector<HTMLButtonElement>('button[type="submit"]');
+  const status = form?.querySelector<HTMLElement>('[data-contact-status]');
+
+  if (form && button && status) {
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (button.disabled) return;
+
+      button.disabled = true;
+      status.textContent = 'Sending…';
+
+      try {
+        const response = await fetch(form.action, {
+          method: 'POST',
+          headers: { Accept: 'application/json' },
+          body: new FormData(form),
+        });
+
+        if (!response.ok) throw new Error('Form submission failed');
+
+        form.reset();
+        status.textContent = 'Thanks. Your message was sent.';
+      } catch {
+        status.textContent = 'We couldn’t send your message. Please try again.';
+      } finally {
+        button.disabled = false;
+      }
+    });
+  }
+</script>
