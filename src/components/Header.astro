@@ -1,6 +1,7 @@
 ---
 import { withBase } from '../utils/paths';
 
+const isHome = Astro.url.pathname === withBase();
 const categories = [
   { label: 'Books', path: 'books/' },
   { label: 'Apps', path: 'apps/' },
@@ -10,15 +11,17 @@ const categories = [
 
 <header class="site-header">
   <div class="container header-inner">
-    <a class="wordmark" href={withBase()} aria-label="Pepper Plum Publishing, home">
+    <a class:list={['wordmark', { 'wordmark-home': isHome }]} href={withBase()} aria-label="Pepper Plum Publishing, home">
       <img src={withBase('assets/publishing/pepper-plum.png')} width="114" height="75" alt="" />
     </a>
     <nav class="main-nav" aria-label="Primary navigation">
       {categories.map(({ label, path }) => (
         <a href={withBase(path)} aria-current={Astro.url.pathname === withBase(path) ? 'page' : undefined}>{label}</a>
       ))}
-      <a href={`${withBase()}#legal`}>Legal</a>
-      <a href={`${withBase()}#contact`}>Contact</a>
+      {!isHome && <>
+        <a href={withBase('legal/')}>Legal</a>
+        <a href={withBase('contact/')}>Contact</a>
+      </>}
     </nav>
   </div>
 </header>

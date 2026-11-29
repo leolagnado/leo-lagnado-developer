@@ -1,6 +1,5 @@
 ---
-import { ArrowRight, ArrowUpRight } from '@lucide/astro';
-import ContactForm from '../components/ContactForm.astro';
+import { ArrowRight } from '@lucide/astro';
 import { apps } from '../data/apps';
 import { books } from '../data/books';
 import { upcomingGames } from '../data/games';
@@ -12,7 +11,6 @@ import { withBase } from '../utils/paths';
   <section class="hero" aria-labelledby="home-title">
     <div class="container hero-grid">
       <div class="hero-copy">
-        <img class="hero-logo" src={withBase('assets/publishing/pepper-plum.png')} width="300" height="198" alt="Pepper Plum Publishing" />
         <h1 id="home-title">More wonder.<br />More clarity.</h1>
         <p>Picture books for curious kids, helpful apps for everyday life, and games that make you think.</p>
         <div class="hero-actions">
@@ -27,57 +25,35 @@ import { withBase } from '../utils/paths';
           <img class={`hero-icon hero-icon-${index + 1}`} src={withBase(product.icon)} width="240" height="240" alt="" />
         ))}
         {books.map((book, index) => (
-          <img class={`hero-book hero-book-${index + 1}`} src={withBase(book.cover)} width="960" height="960" alt="" />
+          <div class={`book-object hero-book hero-book-${index + 1}`}>
+            <img src={withBase(book.cover)} width="960" height="960" alt="" />
+          </div>
         ))}
       </div>
     </div>
   </section>
 
-  <p class="container legacy-apps-link" id="apps">
-    <a href={withBase('apps/')} id="apps-title" data-apps-page>Browse apps</a>
-  </p>
+  {[
+    { id: 'apps', label: 'Browse apps' },
+    { id: 'legal', label: 'Read legal policies' },
+    { id: 'contact', label: 'Contact us' },
+  ].map(({ id, label }) => (
+    <p class="container legacy-route" id={id} data-legacy-route>
+      <a href={withBase(`${id}/`)} id={`${id}-title`}>{label}</a>
+    </p>
+  ))}
 
-  <section class="section legal-overview" id="legal" aria-labelledby="legal-title">
-    <div class="container legal-overview-grid">
-      <div class="section-heading">
-        <h2 id="legal-title">Legal policies</h2>
-        <p>Privacy policies, terms, and safety notices for our apps and games.</p>
-      </div>
-      <ul class="legal-card-list">
-        {apps.map((app) => (
-          <li>
-            <a href={withBase(app.legalPath)}>
-              <span>{app.name} Legal Policy</span>
-              <ArrowUpRight size={18} aria-hidden="true" />
-            </a>
-          </li>
-        ))}
-      </ul>
-    </div>
-  </section>
-
-  <section class="section container" id="contact" aria-labelledby="contact-title">
-    <div class="contact-panel">
-      <div class="section-heading">
-        <h2 id="contact-title">Support and inquiries</h2>
-        <p>Contact us for app support, privacy questions, or legal inquiries.</p>
-      </div>
-      <ContactForm />
-    </div>
-  </section>
 </BaseLayout>
 
 <script>
-  const appsPage = document.querySelector<HTMLAnchorElement>('[data-apps-page]');
-
-  function redirectLegacyAppsLink() {
-    if (appsPage && ['#apps', '#apps-title'].includes(window.location.hash)) {
-      window.location.replace(appsPage.href);
-    }
+  function redirectLegacyRoute() {
+    const target = document.getElementById(window.location.hash.slice(1));
+    const link = target?.closest('[data-legacy-route]')?.querySelector('a');
+    if (link) window.location.replace(link.href);
   }
 
-  redirectLegacyAppsLink();
-  window.addEventListener('hashchange', redirectLegacyAppsLink);
+  redirectLegacyRoute();
+  window.addEventListener('hashchange', redirectLegacyRoute);
 
   const hero = document.querySelector<HTMLElement>('.hero');
 

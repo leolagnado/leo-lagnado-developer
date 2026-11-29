@@ -1,0 +1,16 @@
+---
+import ContactForm from '../../components/ContactForm.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Contact">
+  <section class="section container" id="contact" aria-labelledby="contact-title">
+    <div class="contact-panel">
+      <div class="section-heading">
+        <h1 id="contact-title">Support and inquiries</h1>
+        <p>Contact us for app support, privacy questions, or legal inquiries.</p>
+      </div>
+      <ContactForm />
+    </div>
+  </section>
+</BaseLayout>
