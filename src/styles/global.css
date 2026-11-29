@@ -135,21 +135,21 @@ h3 { margin: 0; font-size: clamp(1.15rem, 2vw, 1.55rem); }
   background: linear-gradient(90deg, #24162955, #fff4 42%, #24162933 65%, transparent);
   pointer-events: none;
 }
-.hero-book { position: absolute; z-index: 2; width: 34%; }
-.hero-book-1 { --travel: 2rem; top: 25%; left: 18%; --angle: -10deg; }
-.hero-book-2 { --travel: 4.5rem; top: 21%; left: 48%; --angle: 8deg; }
+.hero-book { position: absolute; z-index: 2; width: 29%; }
+.hero-book-1 { --travel: 2rem; top: 13%; left: 9%; --angle: -9deg; }
+.hero-book-2 { --travel: 4.5rem; top: 46%; left: 63%; --angle: 7deg; }
 .hero-icon {
   width: 13%;
   border-radius: 23%;
   box-shadow: 0 .65rem 1.3rem #42214b29;
 }
-.hero-icon-1 { --travel: 7rem; top: 13%; left: 3%; --angle: 12deg; }
-.hero-icon-2 { --travel: 4rem; top: 48%; left: 1%; --angle: -12deg; }
-.hero-icon-3 { --travel: 6rem; top: 75%; left: 20%; --angle: 8deg; }
-.hero-icon-4 { --travel: 4rem; top: 17%; right: 3%; --angle: -9deg; }
-.hero-icon-5 { --travel: 6rem; top: 54%; right: 1%; --angle: 11deg; }
-.hero-icon-6 { --travel: 5.5rem; top: 1%; left: 41%; --angle: -7deg; }
-.hero-icon-7 { --travel: 7rem; top: 74%; right: 23%; --angle: 10deg; }
+.hero-icon-1 { --travel: 7rem; top: 9%; left: 43%; --angle: 12deg; }
+.hero-icon-2 { --travel: 4rem; top: 45%; left: 39%; --angle: -12deg; }
+.hero-icon-3 { --travel: 6rem; top: 72%; left: 17%; --angle: 8deg; }
+.hero-icon-4 { --travel: 4rem; top: 9%; left: 82%; --angle: -9deg; }
+.hero-icon-5 { --travel: 6rem; top: 76%; left: 45%; --angle: 11deg; }
+.hero-icon-6 { --travel: 5.5rem; top: 25%; left: 64%; --angle: -7deg; }
+.hero-icon-7 { --travel: 7rem; top: 52%; left: 1%; --angle: 10deg; }
 
 @media (prefers-reduced-motion: no-preference) {
   .hero-art > * { translate: 0 calc(var(--hero-progress, 0) * var(--travel)); }
