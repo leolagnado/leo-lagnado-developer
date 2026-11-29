@@ -1,0 +1,17 @@
+---
+import AppCard from '../../components/AppCard.astro';
+import { apps } from '../../data/apps';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Apps">
+  <section class="section container" id="apps" aria-labelledby="apps-title">
+    <div class="section-heading">
+      <h1 id="apps-title">Apps</h1>
+      <p>Independent mobile apps for learning, accessibility, and everyday utility.</p>
+    </div>
+    <div class="app-grid">
+      {apps.filter((app) => app.category === 'app').map((app) => <AppCard app={app} />)}
+    </div>
+  </section>
+</BaseLayout>

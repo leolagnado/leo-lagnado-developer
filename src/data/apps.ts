@@ -7,6 +7,7 @@ export type StoreLink = {
 
 export type App = {
   name: string;
+  category: 'app' | 'game';
   description: string;
   platforms: string[];
   icon: string;
@@ -18,6 +19,7 @@ export type App = {
 export const apps: App[] = [
   {
     name: 'NeuroHub',
+    category: 'app',
     description:
       'Practical tools and resources designed to support neurodivergent users, families, and caregivers.',
     platforms: ['iOS', 'Android'],
@@ -40,6 +42,7 @@ export const apps: App[] = [
   },
   {
     name: 'Peko’s Fraction Pizzeria',
+    category: 'game',
     description:
       'A child-friendly educational game that helps children practise fractions through playful pizza-building activities.',
     platforms: ['iOS', 'Android'],
@@ -62,6 +65,7 @@ export const apps: App[] = [
   },
   {
     name: 'PhotoName',
+    category: 'app',
     description:
       'An iPhone app that helps turn confusing photo filenames into clear, useful names using on-device AI.',
     platforms: ['iOS'],
@@ -79,6 +83,7 @@ export const apps: App[] = [
   },
   {
     name: 'QuietScript',
+    category: 'app',
     description:
       'Private, on-device AI transcription for recordings, imported audio, and videos, with searchable history and TXT, PDF, or SRT export.',
     platforms: ['iOS'],
@@ -96,6 +101,7 @@ export const apps: App[] = [
   },
   {
     name: 'Tersa',
+    category: 'app',
     description:
       'Private financial clarity, on your device. Bring upcoming bills, planned spending, and projected cash flow into one view. Tersa pairs a robust financial engine with private, local AI, giving you a clearer view of your money without sacrificing control.',
     platforms: ['iOS'],
