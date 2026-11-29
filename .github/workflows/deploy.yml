@@ -30,8 +30,6 @@ jobs:
       - name: Install dependencies
         run: npm ci
       - name: Build static site
-        env:
-          PUBLIC_FORMSPREE_FORM_ID: ${{ vars.PUBLIC_FORMSPREE_FORM_ID }}
         run: npm run build
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v4

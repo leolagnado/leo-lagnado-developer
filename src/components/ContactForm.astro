@@ -1,12 +1,4 @@
----
-const formId = import.meta.env.PUBLIC_FORMSPREE_FORM_ID;
-
-if (!formId || !/^[a-z0-9]+$/i.test(formId)) {
-  throw new Error('Set PUBLIC_FORMSPREE_FORM_ID to the Formspree form ID before building.');
-}
----
-
-<form class="contact-form" data-contact-form action={`https://formspree.io/f/${formId}`} method="post">
+<form class="contact-form" data-contact-form action="https://formspree.io/f/xjywdpkb" method="post">
   <label for="contact-email">Your email</label>
   <input id="contact-email" name="email" type="email" autocomplete="email" required />
 

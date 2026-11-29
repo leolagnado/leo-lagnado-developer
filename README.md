@@ -29,7 +29,6 @@ The workflow in `.github/workflows/deploy.yml` builds and deploys every push to 
 
 ## Contact form
 
-Set the repository Actions variable `PUBLIC_FORMSPREE_FORM_ID` to the ID after
-`https://formspree.io/f/` in the contact form's endpoint. Set the same
-environment variable for local builds or previews. Configure the recipient and
-spam filtering in Formspree.
+The contact form posts to the public Formspree endpoint configured in
+`src/components/ContactForm.astro`. Manage the recipient and spam filtering
+in the Formspree dashboard.
