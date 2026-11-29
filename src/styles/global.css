@@ -45,6 +45,7 @@ button { font: inherit; }
 .header-inner { border-bottom: 1px solid var(--rule); }
 .wordmark { flex: 0 0 auto; }
 .wordmark img { width: 7.125rem; height: auto; }
+.wordmark-home img { width: clamp(8rem, 13vw, 12rem); }
 .main-nav, .footer-inner > div { display: flex; flex-wrap: wrap; gap: clamp(.65rem, 2.6vw, 2.8rem); }
 .main-nav a, .footer-inner a {
   font-weight: 650;
@@ -61,10 +62,9 @@ button { font: inherit; }
   display: grid;
   grid-template-columns: minmax(20rem, .83fr) minmax(0, 1.17fr);
   align-items: center;
-  min-height: clamp(27rem, 43vw, 42rem);
+  min-height: max(36rem, 97svh);
 }
 .hero-copy { z-index: 2; padding-block: 2rem; }
-.hero-logo { width: clamp(10rem, 21vw, 19rem); height: auto; margin-bottom: clamp(1rem, 2.5vw, 2rem); }
 .hero-copy h1 { font-size: clamp(2.5rem, 4.6vw, 4.65rem); }
 .hero-copy p { max-width: 33ch; margin: 1rem 0 0; color: var(--muted); font-size: clamp(1rem, 1.45vw, 1.18rem); }
 h1, h2, h3 { color: var(--plum-dark); letter-spacing: -.045em; line-height: 1.05; }
@@ -107,36 +107,52 @@ h3 { margin: 0; font-size: clamp(1.15rem, 2vw, 1.55rem); }
 .button-disabled { color: var(--muted); border-color: var(--rule); cursor: default; }
 
 .hero-art { position: relative; isolation: isolate; width: 100%; aspect-ratio: 1.42; }
-.hero-art img {
+.hero-art > * {
   position: absolute;
   height: auto;
   rotate: var(--angle, 0deg);
   pointer-events: none;
 }
 .hero-plum { --travel: 9rem; width: 66%; top: -30%; right: -12%; --angle: 29deg; }
-.hero-book {
-  z-index: 2;
-  width: 34%;
-  border-radius: 3% 1.5% 1.5% 3%;
-  box-shadow: .55rem .7rem 0 -.2rem #e8dbd2, 0 1.3rem 1.75rem -.38rem #3d213e52;
+.book-object {
+  position: relative;
+  padding: 0 .4rem .18rem 0;
+  border-radius: .2rem .24rem .24rem .2rem;
+  background: repeating-linear-gradient(0deg, #f7f0e4 0 1px, #cfc2ae 1px 2px);
+  box-shadow: 0 .85rem 1.5rem -.55rem #34203866;
 }
-.hero-book-1 { --travel: 2rem; top: 25%; left: 18%; --angle: -10deg; }
-.hero-book-2 { --travel: 4.5rem; top: 21%; left: 48%; --angle: 8deg; }
+.book-object img {
+  width: 100%;
+  height: auto;
+  border-radius: .2rem .1rem .1rem .2rem;
+}
+.book-object::after {
+  content: '';
+  position: absolute;
+  inset: 0 auto .18rem 0;
+  width: .65rem;
+  border-radius: .2rem 0 0 .2rem;
+  background: linear-gradient(90deg, #24162955, #fff4 42%, #24162933 65%, transparent);
+  pointer-events: none;
+}
+.hero-book { position: absolute; z-index: 2; width: 29%; }
+.hero-book-1 { --travel: 2rem; top: 13%; left: 9%; --angle: -9deg; }
+.hero-book-2 { --travel: 4.5rem; top: 46%; left: 63%; --angle: 7deg; }
 .hero-icon {
   width: 13%;
   border-radius: 23%;
   box-shadow: 0 .65rem 1.3rem #42214b29;
 }
-.hero-icon-1 { --travel: 7rem; top: 13%; left: 3%; --angle: 12deg; }
-.hero-icon-2 { --travel: 4rem; top: 48%; left: 1%; --angle: -12deg; }
-.hero-icon-3 { --travel: 6rem; top: 75%; left: 20%; --angle: 8deg; }
-.hero-icon-4 { --travel: 4rem; top: 17%; right: 3%; --angle: -9deg; }
-.hero-icon-5 { --travel: 6rem; top: 54%; right: 1%; --angle: 11deg; }
-.hero-icon-6 { --travel: 5.5rem; top: 1%; left: 41%; --angle: -7deg; }
-.hero-icon-7 { --travel: 7rem; top: 74%; right: 23%; --angle: 10deg; }
+.hero-icon-1 { --travel: 7rem; top: 9%; left: 43%; --angle: 12deg; }
+.hero-icon-2 { --travel: 4rem; top: 45%; left: 39%; --angle: -12deg; }
+.hero-icon-3 { --travel: 6rem; top: 72%; left: 17%; --angle: 8deg; }
+.hero-icon-4 { --travel: 4rem; top: 9%; left: 82%; --angle: -9deg; }
+.hero-icon-5 { --travel: 6rem; top: 76%; left: 45%; --angle: 11deg; }
+.hero-icon-6 { --travel: 5.5rem; top: 25%; left: 64%; --angle: -7deg; }
+.hero-icon-7 { --travel: 7rem; top: 52%; left: 1%; --angle: 10deg; }
 
 @media (prefers-reduced-motion: no-preference) {
-  .hero-art img { translate: 0 calc(var(--hero-progress, 0) * var(--travel)); }
+  .hero-art > * { translate: 0 calc(var(--hero-progress, 0) * var(--travel)); }
 }
 
 .section { padding-block: clamp(3rem, 7vw, 6.5rem); }
@@ -158,7 +174,7 @@ h3 { margin: 0; font-size: clamp(1.15rem, 2vw, 1.55rem); }
 .app-actions { justify-content: flex-end; }
 .app-actions .button { font-size: .9rem; }
 
-.legacy-apps-link:not(:target):not(:has(:target)) { display: none; }
+.legacy-route:not(:target):not(:has(:target)) { display: none; }
 .game-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
@@ -171,6 +187,7 @@ h3 { margin: 0; font-size: clamp(1.15rem, 2vw, 1.55rem); }
 .game-copy p { color: var(--muted); margin: .55rem 0 0; }
 .game-copy .game-status { color: var(--plum-dark); font-weight: 650; text-align: right; }
 
+.legal-overview h1, .contact-panel h1 { font-size: clamp(2.4rem, 5vw, 4.4rem); }
 .legal-overview { background: var(--paper-muted); }
 .legal-overview-grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: 2rem; }
 .legal-card-list { list-style: none; margin: 0; padding: 0; }
@@ -205,12 +222,7 @@ h3 { margin: 0; font-size: clamp(1.15rem, 2vw, 1.55rem); }
 .books-section h1 { font-size: clamp(3.4rem, 6vw, 5.5rem); }
 .book-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(2rem, 6vw, 6rem); margin: 2.2rem auto 0; max-width: 63rem; }
 .book-card { display: grid; justify-items: start; align-content: start; gap: 1.6rem; }
-.book-cover {
-  width: min(68%, 13.5rem);
-  height: auto;
-  box-shadow: .55rem .65rem 0 -.23rem #e8dbd2, 0 1rem 1.6rem -.6rem #3d213e52;
-  border-radius: 3% 1.5% 1.5% 3%;
-}
+.catalog-book { width: min(68%, 13.5rem); }
 .book-copy h2 { font-size: clamp(1.65rem, 3.5vw, 2.65rem); }
 .book-copy p { max-width: 38ch; }
 .book-copy .book-byline { margin: .4rem 0; font-size: .9rem; }
@@ -223,7 +235,7 @@ h3 { margin: 0; font-size: clamp(1.15rem, 2vw, 1.55rem); }
 
 @media (max-width: 760px) {
   .container, .legal-container { width: min(100% - 2rem, 86rem); }
-  .hero-grid { grid-template-columns: 1fr; min-height: auto; }
+  .hero-grid { grid-template-columns: 1fr; min-height: calc(100svh - 7rem); align-content: center; }
   .hero-copy { padding-block: 2.7rem 0; }
   .hero-art { width: min(100%, 31rem); margin: 1.25rem auto 0; }
   .app-card { grid-template-columns: 3rem minmax(0, 1fr); gap: .65rem 1rem; }
@@ -235,6 +247,7 @@ h3 { margin: 0; font-size: clamp(1.15rem, 2vw, 1.55rem); }
 @media (max-width: 480px) {
   .header-inner, .footer-inner { align-items: flex-start; flex-direction: column; gap: .8rem; }
   .wordmark img { width: 5.8rem; }
+  .wordmark-home img { width: 8rem; }
   .main-nav { gap: clamp(.6rem, 4vw, 1.3rem); font-size: .94rem; }
   .hero-art { aspect-ratio: 1.25; }
   .book-grid { grid-template-columns: 1fr; gap: 3rem; }
