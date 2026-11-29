@@ -1,9 +1,14 @@
 ---
-import AppCard from '../../components/AppCard.astro';
-import { apps } from '../../data/apps';
-import BaseLayout from '../../layouts/BaseLayout.astro';
+import StoreButtons from '../../components/StoreButtons.astro';
+import { apps, type StoreLink } from '../../data/apps';
 import { upcomingGames } from '../../data/games';
+import BaseLayout from '../../layouts/BaseLayout.astro';
 import { withBase } from '../../utils/paths';
+
+const mobileGames = apps
+  .filter((app) => app.category === 'game')
+  .map((app) => ({ ...app, art: app.gameArt ?? app.icon }));
+const games: { name: string; description: string; art: string; storeLinks?: StoreLink[] }[] = [...mobileGames, ...upcomingGames];
 ---
 
 <BaseLayout title="Games">
@@ -11,17 +16,18 @@ import { withBase } from '../../utils/paths';
     <div class="section-heading">
       <h1 id="games-title">Games</h1>
     </div>
-    <div class="app-grid">
-      {apps.filter((app) => app.category === 'game').map((game) => <AppCard app={game} />)}
-    </div>
     <div class="game-grid">
-      {upcomingGames.map((game) => (
+      {games.map((game) => (
         <article class="game-card">
-          <img src={withBase(game.art)} alt="" width="800" height="374" loading="lazy" />
+          <img class="game-art" src={withBase(game.art)} alt="" width="800" height="374" />
           <div class="game-copy">
-            <h3>{game.name}</h3>
+            <h2>{game.name}</h2>
             <p>{game.description}</p>
-            <p class="game-status">Coming Soon on Steam</p>
+            {game.storeLinks ? (
+              <StoreButtons name={game.name} storeLinks={game.storeLinks} />
+            ) : (
+              <p class="game-status">Coming Soon on Steam</p>
+            )}
           </div>
         </article>
       ))}
