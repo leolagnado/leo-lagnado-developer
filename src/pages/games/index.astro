@@ -1,0 +1,30 @@
+---
+import AppCard from '../../components/AppCard.astro';
+import { apps } from '../../data/apps';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { upcomingGames } from '../../data/games';
+import { withBase } from '../../utils/paths';
+---
+
+<BaseLayout title="Games">
+  <section class="section container" id="games" aria-labelledby="games-title">
+    <div class="section-heading">
+      <h1 id="games-title">Games</h1>
+    </div>
+    <div class="app-grid">
+      {apps.filter((app) => app.category === 'game').map((game) => <AppCard app={game} />)}
+    </div>
+    <div class="game-grid">
+      {upcomingGames.map((game) => (
+        <article class="game-card">
+          <img src={withBase(game.art)} alt="" width="800" height="374" loading="lazy" />
+          <div class="game-copy">
+            <h3>{game.name}</h3>
+            <p>{game.description}</p>
+            <p class="game-status">Coming Soon on Steam</p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

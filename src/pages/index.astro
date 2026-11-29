@@ -1,6 +1,5 @@
 ---
 import { ArrowRight, ArrowUpRight } from '@lucide/astro';
-import AppCard from '../components/AppCard.astro';
 import ContactForm from '../components/ContactForm.astro';
 import { apps } from '../data/apps';
 import { books } from '../data/books';
@@ -13,39 +12,31 @@ import { withBase } from '../utils/paths';
     <div class="container hero-grid">
       <div class="hero-copy">
         <h1 id="home-title">More wonder.<br />More clarity.</h1>
-        <p>Illustrated children’s books and independent apps for learning, accessibility, and everyday life.</p>
+        <p>Illustrated children’s books, independent apps, and games.</p>
         <div class="hero-actions">
           <a class="button button-primary" href={withBase('books/')}>Books <ArrowRight size={20} aria-hidden="true" /></a>
-          <a class="button button-soft" href="#apps">Software <ArrowRight size={20} aria-hidden="true" /></a>
+          <a class="button button-soft" href={withBase('apps/')}>Apps <ArrowRight size={20} aria-hidden="true" /></a>
+          <a class="button button-soft" href={withBase('games/')}>Games <ArrowRight size={20} aria-hidden="true" /></a>
         </div>
       </div>
       <div class="hero-art" aria-hidden="true">
         <img class="hero-plum" src={withBase('assets/publishing/plum-watermark.png')} width="400" height="664" alt="" />
         {books.map((book, index) => (
-          <img class={`hero-book hero-book-${index + 1}`} src={withBase(book.cover)} width="600" height="960" alt="" />
-        ))}
-        {apps.map((app, index) => (
-          <img class={`hero-icon hero-icon-${index + 1}`} src={withBase(app.icon)} width="240" height="240" alt="" />
+          <img class={`hero-book hero-book-${index + 1}`} src={withBase(book.cover)} width="960" height="960" alt="" />
         ))}
       </div>
     </div>
   </section>
 
-  <section class="section container" id="apps" aria-labelledby="apps-title">
-    <div class="section-heading">
-      <h2 id="apps-title">Software</h2>
-      <p>Independent mobile apps for learning, accessibility, and everyday utility.</p>
-    </div>
-    <div class="app-grid">
-      {apps.map((app) => <AppCard app={app} />)}
-    </div>
-  </section>
+  <p class="container legacy-apps-link" id="apps">
+    <a href={withBase('apps/')} data-apps-page>Browse apps</a>
+  </p>
 
   <section class="section legal-overview" id="legal" aria-labelledby="legal-title">
     <div class="container legal-overview-grid">
       <div class="section-heading">
         <h2 id="legal-title">Legal policies</h2>
-        <p>Privacy policies, terms, and safety notices for our apps.</p>
+        <p>Privacy policies, terms, and safety notices for our apps and games.</p>
       </div>
       <ul class="legal-card-list">
         {apps.map((app) => (
@@ -72,6 +63,17 @@ import { withBase } from '../utils/paths';
 </BaseLayout>
 
 <script>
+  const appsPage = document.querySelector<HTMLAnchorElement>('[data-apps-page]');
+
+  function redirectLegacyAppsLink() {
+    if (appsPage && window.location.hash === '#apps') {
+      window.location.replace(appsPage.href);
+    }
+  }
+
+  redirectLegacyAppsLink();
+  window.addEventListener('hashchange', redirectLegacyAppsLink);
+
   const hero = document.querySelector<HTMLElement>('.hero');
 
   if (hero) {
