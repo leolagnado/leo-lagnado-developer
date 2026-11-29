@@ -11,6 +11,7 @@ export type App = {
   description: string;
   platforms: string[];
   icon: string;
+  gameArt?: string;
   accent: 'coral' | 'gold' | 'violet' | 'blue';
   storeLinks: StoreLink[];
   legalPath: string;
@@ -47,6 +48,7 @@ export const apps: App[] = [
       'A child-friendly educational game that helps children practise fractions through playful pizza-building activities.',
     platforms: ['iOS', 'Android'],
     icon: 'assets/publishing/peko.webp',
+    gameArt: 'assets/games/peko-fraction-pizzeria.webp',
     accent: 'gold',
     storeLinks: [
       {

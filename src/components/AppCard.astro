@@ -1,5 +1,5 @@
 ---
-import { Apple, Bot, ExternalLink } from '@lucide/astro';
+import StoreButtons from './StoreButtons.astro';
 import type { App } from '../data/apps';
 import { withBase } from '../utils/paths';
 
@@ -21,21 +21,5 @@ const { app } = Astro.props;
     <h3>{app.name}</h3>
     <p>{app.description}</p>
   </div>
-  <div class="app-actions">
-    {app.storeLinks.map((link) =>
-      link.disabled ? (
-        <span class="button button-disabled" aria-disabled="true">
-          {link.store === 'ios' ? <Apple size={15} aria-hidden="true" /> : <Bot size={15} aria-hidden="true" />}
-          {link.label}
-        </span>
-      ) : (
-        <a class="button button-store" href={link.href}
-            aria-label={`${app.name} on ${link.label}`} target="_blank" rel="noreferrer">
-          {link.store === 'ios' ? <Apple size={15} aria-hidden="true" /> : <Bot size={15} aria-hidden="true" />}
-          {link.label}
-          <ExternalLink size={15} aria-hidden="true" />
-        </a>
-      ),
-    )}
-  </div>
+  <StoreButtons name={app.name} storeLinks={app.storeLinks} />
 </article>

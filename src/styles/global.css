@@ -181,9 +181,18 @@ h3 { margin: 0; font-size: clamp(1.15rem, 2vw, 1.55rem); }
   gap: 1.25rem;
   margin-top: 1.5rem;
 }
-.game-card { border: 1px solid var(--rule); border-radius: 1rem; overflow: hidden; }
-.game-card img { width: 100%; height: auto; }
-.game-copy { padding: 1.15rem; }
+.game-card {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--rule);
+  border-radius: 1rem;
+  overflow: hidden;
+}
+.game-art { width: 100%; height: auto; aspect-ratio: 800 / 374; object-fit: cover; }
+.game-copy { display: flex; flex: 1; flex-direction: column; padding: 1.15rem; }
+.game-copy h2 { font-size: clamp(1.35rem, 2.2vw, 1.85rem); }
+.game-copy .app-actions, .game-copy .game-status { margin-top: auto; padding-top: 1rem; }
+.game-copy .game-status { min-height: calc(44px + 1rem); align-content: center; }
 .game-copy p { color: var(--muted); margin: .55rem 0 0; }
 .game-copy .game-status { color: var(--plum-dark); font-weight: 650; text-align: right; }
 
