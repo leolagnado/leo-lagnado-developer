@@ -3,6 +3,7 @@ import { ArrowRight, ArrowUpRight } from '@lucide/astro';
 import ContactForm from '../components/ContactForm.astro';
 import { apps } from '../data/apps';
 import { books } from '../data/books';
+import { upcomingGames } from '../data/games';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { withBase } from '../utils/paths';
 ---
@@ -11,16 +12,20 @@ import { withBase } from '../utils/paths';
   <section class="hero" aria-labelledby="home-title">
     <div class="container hero-grid">
       <div class="hero-copy">
+        <img class="hero-logo" src={withBase('assets/publishing/pepper-plum.png')} width="300" height="198" alt="Pepper Plum Publishing" />
         <h1 id="home-title">More wonder.<br />More clarity.</h1>
         <p>Illustrated children’s books, independent apps, and games.</p>
         <div class="hero-actions">
           <a class="button button-primary" href={withBase('books/')}>Books <ArrowRight size={20} aria-hidden="true" /></a>
-          <a class="button button-soft" href={withBase('apps/')}>Apps <ArrowRight size={20} aria-hidden="true" /></a>
-          <a class="button button-soft" href={withBase('games/')}>Games <ArrowRight size={20} aria-hidden="true" /></a>
+          <a class="button button-primary" href={withBase('apps/')}>Apps <ArrowRight size={20} aria-hidden="true" /></a>
+          <a class="button button-primary" href={withBase('games/')}>Games <ArrowRight size={20} aria-hidden="true" /></a>
         </div>
       </div>
       <div class="hero-art" aria-hidden="true">
         <img class="hero-plum" src={withBase('assets/publishing/plum-watermark.png')} width="400" height="664" alt="" />
+        {upcomingGames.map((game, index) => (
+          <img class={`hero-game hero-game-${index + 1}`} src={withBase(game.art)} width="800" height="374" alt="" />
+        ))}
         {books.map((book, index) => (
           <img class={`hero-book hero-book-${index + 1}`} src={withBase(book.cover)} width="960" height="960" alt="" />
         ))}
@@ -29,7 +34,7 @@ import { withBase } from '../utils/paths';
   </section>
 
   <p class="container legacy-apps-link" id="apps">
-    <a href={withBase('apps/')} data-apps-page>Browse apps</a>
+    <a href={withBase('apps/')} id="apps-title" data-apps-page>Browse apps</a>
   </p>
 
   <section class="section legal-overview" id="legal" aria-labelledby="legal-title">
@@ -66,7 +71,7 @@ import { withBase } from '../utils/paths';
   const appsPage = document.querySelector<HTMLAnchorElement>('[data-apps-page]');
 
   function redirectLegacyAppsLink() {
-    if (appsPage && window.location.hash === '#apps') {
+    if (appsPage && ['#apps', '#apps-title'].includes(window.location.hash)) {
       window.location.replace(appsPage.href);
     }
   }
