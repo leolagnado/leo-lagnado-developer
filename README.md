@@ -15,7 +15,7 @@ Run the complete production build and legal-text verification:
 npm run build
 ```
 
-The Astro configuration derives the correct GitHub Pages base path from `GITHUB_REPOSITORY` during Actions builds. User sites use `/`; project sites use `/<repository>/`.
+During deployment, Astro uses the origin and base path reported by GitHub Pages. The project URL uses `/<repository>/`, and a custom domain uses `/`.
 
 ## Publishing
 
