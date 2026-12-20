@@ -6,6 +6,10 @@ export type StoreLink = {
 };
 
 export type App = {
+  slug: string;
+  applicationCategory: string;
+  policyTitle: string;
+  policyDescription: string;
   name: string;
   category: 'app' | 'game';
   description: string;
@@ -19,7 +23,11 @@ export type App = {
 
 export const apps: App[] = [
   {
+    slug: 'neurohub',
+    applicationCategory: 'Navigation',
     name: 'NeuroHub',
+    policyTitle: 'Privacy Policy',
+    policyDescription: 'Learn how NeuroHub uses optional location access, map coordinates and community ratings to help people find sensory-friendly places.',
     category: 'app',
     description:
       'Practical tools and resources designed to support neurodivergent users, families, and caregivers.',
@@ -42,7 +50,11 @@ export const apps: App[] = [
     legalPath: 'legal/neurohub/',
   },
   {
+    slug: 'peko',
+    applicationCategory: 'Education',
     name: 'Peko’s Fraction Pizzeria',
+    policyTitle: 'Privacy & Terms',
+    policyDescription: 'Read how Peko’s Fraction Pizzeria handles children’s privacy, keeps pizza orders and fraction practice on the device, and explains pretend food safety.',
     category: 'game',
     description:
       'A child-friendly educational game that helps children practise fractions through playful pizza-building activities.',
@@ -66,7 +78,11 @@ export const apps: App[] = [
     legalPath: 'legal/peko/',
   },
   {
+    slug: 'photoname',
+    applicationCategory: 'Photo & Video',
     name: 'PhotoName',
+    policyTitle: 'Privacy, Terms & Photo Safety',
+    policyDescription: 'Learn how PhotoName suggests filenames on your iPhone, creates renamed copies after approval and lets you decide whether to keep the originals.',
     category: 'app',
     description:
       'An iPhone app that helps turn confusing photo filenames into clear, useful names using on-device AI.',
@@ -84,7 +100,11 @@ export const apps: App[] = [
     legalPath: 'legal/photoname/',
   },
   {
+    slug: 'quietscript',
+    applicationCategory: 'Utilities',
     name: 'QuietScript',
+    policyTitle: 'Privacy, Terms & Audio Safety',
+    policyDescription: 'Learn how QuietScript transcribes recordings and imported audio or video on your iPhone. Review microphone access, local storage and model downloads.',
     category: 'app',
     description:
       'Private, on-device AI transcription for recordings, imported audio, and videos, with searchable history and TXT, PDF, or SRT export.',
@@ -102,7 +122,11 @@ export const apps: App[] = [
     legalPath: 'legal/quietscript/',
   },
   {
+    slug: 'tersa',
+    applicationCategory: 'Finance',
     name: 'Tersa',
+    policyTitle: 'Privacy, Terms & Financial Safety',
+    policyDescription: 'Read how Tersa plans cash flow without a bank login, stores financial records on your device and handles optional iCloud sync and household sharing.',
     category: 'app',
     description:
       'Private financial clarity, on your device. Bring upcoming bills, planned spending, and projected cash flow into one view. Tersa pairs a robust financial engine with private, local AI, giving you a clearer view of your money without sacrificing control.',

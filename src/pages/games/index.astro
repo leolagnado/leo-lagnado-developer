@@ -1,32 +1,37 @@
 ---
 import StoreButtons from '../../components/StoreButtons.astro';
-import { apps, type StoreLink } from '../../data/apps';
-import { upcomingGames } from '../../data/games';
+import { apps } from '../../data/apps';
+import { steamStatus, upcomingGames } from '../../data/games';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { withBase } from '../../utils/paths';
 
 const mobileGames = apps
   .filter((app) => app.category === 'game')
   .map((app) => ({ ...app, art: app.gameArt ?? app.icon }));
-const games: { name: string; description: string; art: string; storeLinks?: StoreLink[] }[] = [...mobileGames, ...upcomingGames];
+type Game = (typeof mobileGames)[number] | (typeof upcomingGames)[number];
+const games: Game[] = [...mobileGames, ...upcomingGames];
 ---
 
-<BaseLayout title="Games">
+<BaseLayout
+  title="Mobile Games and Upcoming Steam Simulators"
+  description="Learn fractions with Peko’s Fraction Pizzeria. Manage a saucer in UFO Simulator or a mobile network in Telecom Simulator. Both simulators are coming to Steam."
+  catalogue={games}
+>
   <section class="section container" id="games" aria-labelledby="games-title">
     <div class="section-heading">
       <h1 id="games-title">Games</h1>
     </div>
     <div class="game-grid">
       {games.map((game) => (
-        <article class="game-card">
+        <article class="game-card" id={game.slug} aria-labelledby={`${game.slug}-title`}>
           <img class="game-art" src={withBase(game.art)} alt="" width="800" height="374" />
           <div class="game-copy">
-            <h2>{game.name}</h2>
+            <h2 id={`${game.slug}-title`}>{game.name}</h2>
             <p>{game.description}</p>
-            {game.storeLinks ? (
+            {'storeLinks' in game ? (
               <StoreButtons name={game.name} storeLinks={game.storeLinks} />
             ) : (
-              <p class="game-status">Coming Soon on Steam</p>
+              <p class="game-status">{steamStatus}</p>
             )}
           </div>
         </article>

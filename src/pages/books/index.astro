@@ -1,22 +1,26 @@
 ---
 import { ArrowUpRight } from '@lucide/astro';
-import { books } from '../../data/books';
+import { books, bookAuthors } from '../../data/books';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { withBase } from '../../utils/paths';
 ---
 
-<BaseLayout title="Books" description="Explore the illustrated children’s books from Pepper Plum Publishing.">
+<BaseLayout
+  title="Children’s Picture Books"
+  description="Discover Catching Fireflies and Moon Pig, two picture books by Celina Lagnado and Leo Lagnado about letting nature stay wild and dreaming of the moon."
+  catalogue={books}
+>
   <section class="container books-section" aria-labelledby="books-title">
     <h1 id="books-title">Books</h1>
     <div class="book-grid">
       {books.map((book) => (
-        <article class="book-card">
+        <article class="book-card" id={book.slug} aria-labelledby={`${book.slug}-title`}>
           <div class="book-object catalog-book">
             <img class="book-cover" src={withBase(book.cover)} width="960" height="960" alt="" />
           </div>
           <div class="book-copy">
-            <h2>{book.title}</h2>
-            <p class="book-byline">Celina Lagnado and Leo Lagnado</p>
+            <h2 id={`${book.slug}-title`}>{book.title}</h2>
+            <p class="book-byline">{bookAuthors.join(' and ')}</p>
             <p>{book.description}</p>
             <a class="button button-secondary" href={book.barnesAndNobleUrl} data-indigo-url={book.indigoUrl} data-book-title={book.title} aria-label={`Find ${book.title} at Barnes & Noble`}>
               <span data-retailer>Barnes &amp; Noble</span> <ArrowUpRight size={17} aria-hidden="true" />

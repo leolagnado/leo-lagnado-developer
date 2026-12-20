@@ -2,16 +2,22 @@
 import AppCard from '../../components/AppCard.astro';
 import { apps } from '../../data/apps';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const mobileApps = apps.filter((app) => app.category === 'app');
 ---
 
-<BaseLayout title="Apps">
+<BaseLayout
+  title="iPhone and Android Apps"
+  description="Find sensory-friendly places with NeuroHub, rename photos with PhotoName, transcribe audio with QuietScript and plan cash flow with Tersa."
+  catalogue={mobileApps}
+>
   <section class="section container" id="apps" aria-labelledby="apps-title">
     <div class="section-heading">
       <h1 id="apps-title">Apps</h1>
       <p>Mobile tools for learning, accessibility, and everyday tasks.</p>
     </div>
     <div class="app-grid">
-      {apps.filter((app) => app.category === 'app').map((app) => <AppCard app={app} />)}
+      {mobileApps.map((app) => <AppCard app={app} />)}
     </div>
   </section>
 </BaseLayout>

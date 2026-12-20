@@ -10,7 +10,7 @@ interface Props {
 const { app } = Astro.props;
 ---
 
-<article class="app-card">
+<article class="app-card" id={app.slug} aria-labelledby={`${app.slug}-title`}>
   <div class="app-card-top">
     <img class="app-icon" src={withBase(app.icon)} alt="" width="104" height="104" loading="lazy" />
     <div class="platform-list" aria-label="Platforms">
@@ -18,7 +18,7 @@ const { app } = Astro.props;
     </div>
   </div>
   <div class="app-copy">
-    <h3>{app.name}</h3>
+    <h3 id={`${app.slug}-title`}>{app.name}</h3>
     <p>{app.description}</p>
   </div>
   <StoreButtons name={app.name} storeLinks={app.storeLinks} />

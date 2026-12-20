@@ -5,7 +5,12 @@ import { withBase } from '../../utils/paths';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 ---
 
-<BaseLayout title="Legal">
+<BaseLayout
+  title="App Privacy Policies and Terms"
+  description="Find privacy policies, terms and safety notices for NeuroHub, PhotoName, QuietScript, Tersa and Peko’s Fraction Pizzeria."
+  pageType="CollectionPage"
+  policies={apps}
+>
   <section class="section legal-overview" id="legal" aria-labelledby="legal-title">
     <div class="container legal-overview-grid">
       <div class="section-heading">

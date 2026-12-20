@@ -2,6 +2,7 @@
 import { ArrowLeft, FileText } from '@lucide/astro';
 import LegalPolicy from './LegalPolicy.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { apps } from '../data/apps';
 import { withBase } from '../utils/paths';
 
 interface Props {
@@ -11,9 +12,11 @@ interface Props {
 }
 
 const { appName, policyText, accent } = Astro.props;
+const app = apps.find((product) => product.name === appName);
+if (!app) throw new Error(`Missing product for ${appName} policy`);
 ---
 
-<BaseLayout title={`${appName} Legal Policy`} description={`Complete legal policy for ${appName}.`}>
+<BaseLayout title={`${appName} ${app.policyTitle}`} description={app.policyDescription} policyFor={app}>
   <section class="legal-hero">
     <div class="container legal-container">
       <a class="back-link" href={withBase('legal/')}><ArrowLeft size={17} aria-hidden="true" />Back to legal policies</a>
