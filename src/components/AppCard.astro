@@ -1,5 +1,6 @@
 ---
 import StoreButtons from './StoreButtons.astro';
+import StoryLink from './StoryLink.astro';
 import type { App } from '../data/apps';
 import { withBase } from '../utils/paths';
 
@@ -10,7 +11,7 @@ interface Props {
 const { app } = Astro.props;
 ---
 
-<article class="app-card" id={app.slug} aria-labelledby={`${app.slug}-title`}>
+<article class:list={['app-card', { 'with-story': !!app.story }]} id={app.slug} aria-labelledby={`${app.slug}-title`}>
   <div class="app-card-top">
     <img class="app-icon" src={withBase(app.icon)} alt="" width="104" height="104" loading="lazy" />
     <div class="platform-list" aria-label="Platforms">
@@ -21,5 +22,14 @@ const { app } = Astro.props;
     <h3 id={`${app.slug}-title`}>{app.name}</h3>
     <p>{app.description}</p>
   </div>
+  {app.story && <StoryLink story={app.story} name={app.name} />}
   <StoreButtons name={app.name} storeLinks={app.storeLinks} />
 </article>
+
+<style>
+  .app-card.with-story { row-gap: .8rem; }
+  .with-story .app-card-top { align-self: start; margin-top: .2rem; }
+  @media (min-width: 761px) {
+    .with-story :global(.app-actions) { grid-column: 3; grid-row: 1 / 3; }
+  }
+</style>

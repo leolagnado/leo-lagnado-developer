@@ -1,0 +1,185 @@
+---
+import { ArrowUpRight, Sparkle, Star } from '@lucide/astro';
+import type { App } from '../data/apps';
+
+interface Props {
+  story: NonNullable<App['story']>;
+  name: string;
+}
+
+const { story, name } = Astro.props;
+const [lead, emphasis, end] = story.title;
+---
+
+<a class="story-link" href={story.url} target="_blank" rel="noreferrer">
+  <span class="glitter" aria-hidden="true"></span>
+  <template><Sparkle fill="currentColor" /></template>
+  <Star class="feature-star" size={34} stroke-width={1.5} fill="none" aria-hidden="true" />
+  <span class="credit">{story.publisher} featured {name} in</span>
+  <span class="story-title">{lead} <strong>{emphasis}</strong> <span class="story-end">{end}&#8288;<ArrowUpRight size={16} aria-hidden="true" /></span></span>
+</a>
+
+<style>
+  .story-link {
+    display: grid;
+    position: relative;
+    isolation: isolate;
+    width: fit-content;
+    max-width: 100%;
+    overflow: hidden;
+    grid-column: 2;
+    padding: .55rem .8rem .65rem;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: .25rem .7rem;
+    border: 1px solid #a97ac3;
+    border-radius: .95rem;
+    background: #f2e7fa;
+    color: var(--plum-dark);
+    font-size: .9rem;
+    line-height: 1.42;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+  }
+  @media (max-width: 478px) {
+    .story-link { grid-column: 1 / -1; width: 100%; }
+  }
+  @media (max-width: 413px), (min-width: 761px) and (max-width: 890px) {
+    .story-link { padding-inline: .5rem; column-gap: .4rem; font-size: .875rem; }
+    .story-link :global(.feature-star) { width: 29px; height: 29px; }
+    .story-link .story-title { letter-spacing: -.022em; }
+    .story-end :global(svg) { width: 14px; height: 14px; }
+  }
+  .story-link:is(:hover, :focus-visible) { border-color: var(--plum); }
+  .story-title {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: .19em;
+    text-wrap: pretty;
+    letter-spacing: -.01em;
+  }
+  .story-end { white-space: nowrap; }
+  .story-title :global(svg) { vertical-align: -.18em; margin-left: .14em; }
+  .credit { font-weight: 650; color: #4d315e; }
+  .story-link :global(.feature-star) {
+    grid-row: 1 / 3;
+    align-self: start;
+    color: var(--plum);
+  }
+
+  .glitter { display: none; }
+  @property --story-x { syntax: '<percentage>'; inherits: false; initial-value: 50%; }
+  @property --story-y { syntax: '<percentage>'; inherits: false; initial-value: 50%; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    /* The pointer steers a soft pool of light. Each mask uncovers a different
+       depth of fixed flecks. The second layer lags behind, then fades away. */
+    .glitter, .glitter :global(.field) {
+      display: block;
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    .glitter {
+      z-index: -1;
+      opacity: 0;
+      transition: opacity .45s;
+      --story-x: var(--pointer-x, 50%);
+      --story-y: var(--pointer-y, 50%);
+      background: radial-gradient(ellipse 95px 52px at var(--story-x) var(--story-y),
+        #fffef7ee, #fffaff88 48%, transparent);
+    }
+    .glitter :global(.field) {
+      --story-x: var(--pointer-x, 50%);
+      --story-y: var(--pointer-y, 50%);
+      mask-image: radial-gradient(ellipse 96px 56px at var(--story-x) var(--story-y),
+        black 14%, #000b 51%, transparent);
+      transition: --story-x .09s ease-out, --story-y .09s ease-out;
+    }
+    .glitter :global(.field:last-child) {
+      transition-duration: .34s;
+      opacity: .86;
+    }
+    .glitter :global(svg) { position: absolute; overflow: visible; }
+    .story-link.tracking .glitter { opacity: 1; transition-duration: .12s; }
+    .story-link:is(.sweep, :focus-visible):not(.tracking) .glitter,
+    .story-link:is(.sweep, :focus-visible):not(.tracking) .glitter :global(.field) {
+      animation: pass 2s ease-in-out both;
+    }
+    .story-link:is(.tracking, .sweep, :focus-visible) .glitter :global(svg) {
+      animation: twinkle 1.38s var(--phase) ease-in-out 3;
+    }
+    @keyframes pass {
+      from { --story-x: -8%; --story-y: 72%; opacity: 0; }
+      22%, 76% { opacity: 1; }
+      to { --story-x: 108%; --story-y: 25%; opacity: 0; }
+    }
+    @keyframes twinkle {
+      0%, 100% { opacity: .16; transform: scale(.35) rotate(-24deg); }
+      46% { opacity: .98; transform: scale(1.1) rotate(8deg); }
+      68% { opacity: .56; transform: scale(.68) rotate(22deg); }
+    }
+  }
+</style>
+
+<script>
+  const motion = window.matchMedia('(prefers-reduced-motion: no-preference)');
+  for (const link of document.querySelectorAll<HTMLAnchorElement>('.story-link')) {
+    const surface = link.querySelector<HTMLElement>('.glitter')!;
+    const sparkle = link.querySelector('template')!.content.querySelector('svg')!;
+    const colors = ['#ab65cd', '#f7a725', '#fff', '#ed8476', '#b584df', '#fff'];
+
+    // Keep the moving flecks independent of the static editorial mark.
+    const prepare = () => {
+      if (surface.childElementCount) return;
+      for (let depth = 0; depth < 2; depth++) {
+        const layer = document.createElement('span');
+        layer.className = 'field';
+        for (let i = 0; i < 52; i++) {
+          const dot = sparkle.cloneNode(true) as SVGSVGElement;
+          const size = 3 + (i * 3 + 2 * depth) % 5;
+          dot.setAttribute('width', String(size));
+          dot.setAttribute('height', String(size));
+          dot.style.left = (i * 37 + 9 * depth) % 98 + '%';
+          dot.style.top = (i * 53 + 27 * depth) % 92 + '%';
+          dot.style.color = colors[(i * 5 + depth) % colors.length];
+          dot.style.setProperty('--phase', -((i * 19 + depth * 31) % 134) * 10 + 'ms');
+          layer.append(dot);
+        }
+        surface.append(layer);
+      }
+    };
+
+    let frame = 0;
+    const light = (event: PointerEvent) => {
+      if (event.pointerType === 'touch' || !motion.matches) return;
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const box = link.getBoundingClientRect();
+        prepare();
+        link.style.setProperty('--pointer-x', 100 * (event.clientX - box.left) / box.width + '%');
+        link.style.setProperty('--pointer-y', 100 * (event.clientY - box.top) / box.height + '%');
+        link.classList.remove('sweep');
+        link.classList.add('tracking');
+      });
+    };
+    const leave = () => {
+      cancelAnimationFrame(frame);
+      link.classList.remove('tracking');
+    };
+    link.addEventListener('pointerenter', light);
+    link.addEventListener('pointermove', light);
+    link.addEventListener('pointerleave', leave);
+    link.addEventListener('pointercancel', leave);
+    link.addEventListener('focus', () => { if (motion.matches) prepare(); });
+    if (window.matchMedia('(hover: none)').matches && motion.matches && 'IntersectionObserver' in window) {
+      const reveal = new IntersectionObserver(entries => {
+        if (!entries.some(entry => entry.intersectionRatio >= .5)) return;
+        reveal.disconnect();
+        if (!motion.matches) return;
+        prepare();
+        link.classList.add('sweep');
+      }, { threshold: .5 });
+      reveal.observe(link);
+    }
+  }
+</script>
