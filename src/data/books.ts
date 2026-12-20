@@ -1,5 +1,8 @@
+export const bookAuthors = ['Celina Lagnado', 'Leo Lagnado'];
+
 export const books = [
   {
+    slug: 'catching-fireflies',
     title: 'Catching Fireflies',
     cover: 'assets/publishing/catching-fireflies.webp',
     description: 'A little monster who wants to keep nature all to himself discovers the joy of letting it stay wild.',
@@ -7,6 +10,7 @@ export const books = [
     indigoUrl: 'https://www.indigo.ca/products/catching-fireflies-5',
   },
   {
+    slug: 'moon-pig',
     title: 'Moon Pig',
     cover: 'assets/publishing/moon-pig.webp',
     description: 'A little pig with a big dream builds a rocket and sets off for the moon.',

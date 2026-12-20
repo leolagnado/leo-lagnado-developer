@@ -9,7 +9,7 @@ const pagesBase = (process.env.PAGES_BASE_PATH ?? '').replace(/^\/+|\/+$/g, '');
 const base = pagesOrigin ? (pagesBase ? `/${pagesBase}/` : '/') : defaultBase;
 const site = isGitHubBuild
   ? `https://${owner}.github.io`
-  : 'http://localhost:4321';
+  : 'https://pepperplum.ca';
 
 export default defineConfig({
   output: 'static',

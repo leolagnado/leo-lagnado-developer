@@ -1,15 +1,15 @@
-# Leonardo Mathiazzi Lagnado
+# Pepper Plum Publishing
 
 Static public developer website built with Astro for GitHub Pages.
 
 ## Local development
 
 ```sh
-npm install
+npm ci
 npm run dev
 ```
 
-Run the complete production build and legal-text verification:
+The production build checks policy text, search metadata, sitemap coverage and product links.
 
 ```sh
 npm run build
@@ -21,11 +21,11 @@ During deployment, Astro uses the origin and base path reported by GitHub Pages.
 
 The workflow in `.github/workflows/deploy.yml` builds and deploys every push to `main`. In the repository settings, select **Settings > Pages > Build and deployment > Source: GitHub Actions** if it is not selected automatically.
 
-## Store-link placeholders
+## Search and catalogue maintenance
 
-- Peko’s Fraction Pizzeria Google Play URL is pending.
-- PhotoName App Store URL is pending.
-- QuietScript App Store URL is pending.
+Each page supplies its own title and summary to `BaseLayout.astro`. The layout emits a canonical URL, sharing metadata and JSON-LD at build time. Use the same ordered records for catalogue cards and `src/utils/search.ts`. Keep the product slugs stable because they are public fragment links. Only include facts that visitors can verify on the page.
+
+The sitemap includes static `index.astro` routes automatically. For other route formats, update `src/pages/sitemap.xml.ts` and the checks in `scripts/verify-search.mjs`. The plain local build uses `https://pepperplum.ca` for absolute metadata. The production workflow supplies the configured Pages origin and base path.
 
 ## Contact form
 

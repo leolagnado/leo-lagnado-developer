@@ -3,20 +3,18 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import '../styles/global.css';
 import { withBase } from '../utils/paths';
+import { logoPath, pageGraph, publisherName, type PageDetails as Props } from '../utils/search';
 
-interface Props {
-  title?: string;
-  description?: string;
-}
-
-const {
-  title = 'Pepper Plum Publishing',
-  description = 'Picture books for curious kids, helpful apps for everyday life, and games that make you think.',
-} = Astro.props;
-
-const pageTitle = title === 'Pepper Plum Publishing'
-  ? title
-  : `${title} | Pepper Plum Publishing`;
+const { title, description } = Astro.props;
+const pageTitle = title === publisherName
+  ? `${publisherName} | Picture Books, Apps and Games`
+  : `${title} | ${publisherName}`;
+const root = new URL(withBase(), Astro.site);
+const canonical = new URL(Astro.url.pathname, root).href;
+const image = new URL(logoPath, root).href;
+const graph = pageGraph(root, canonical, Astro.props);
+// A catalogue string containing </script> must remain data in the raw script element.
+const jsonLd = JSON.stringify(graph).replaceAll('<', '\\u003c');
 ---
 
 <!doctype html>
@@ -25,6 +23,17 @@ const pageTitle = title === 'Pepper Plum Publishing'
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width" />
     <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="robots" content="max-image-preview:large" />
+    <meta property="og:site_name" content={publisherName} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:alt" content={publisherName} />
+    <meta name="twitter:card" content="summary" />
+    <script is:inline type="application/ld+json" set:html={jsonLd} />
     <meta name="color-scheme" content="light" />
     <meta name="theme-color" content="#fcf7f2" />
     <link rel="icon" type="image/png" href={withBase('assets/publishing/favicon.png')} />

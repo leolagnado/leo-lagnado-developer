@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro check && astro build && node scripts/verify-legal.mjs",
+    "build": "astro check && astro build && node scripts/verify-legal.mjs && node scripts/verify-search.mjs",
     "preview": "astro preview",
     "check": "astro check"
   },
