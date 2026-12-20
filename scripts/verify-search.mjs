@@ -62,7 +62,21 @@ for (const path of pages) {
     assert.equal(position, index + 1);
     assert.equal(item['@id'], item.url);
     assert(!products.has(item.url), 'Duplicate card ' + item.url);
-    products.set(item.url, item.subjectOf?.['@id']);
+    const subjects = [item.subjectOf].flat().filter(Boolean);
+    const policy = subjects.find(subject => subject['@id'].startsWith(root.href + 'legal/'));
+    products.set(item.url, policy?.['@id']);
+    if (item.name === 'NeuroHub') {
+      const story = subjects.find(subject => subject['@type'] === 'Article');
+      assert.equal(story?.url, 'https://apps.apple.com/ca/story/id1704907835');
+      assert.equal(story.name, 'Explore Awesome Indie Apps and Games');
+      assert.equal(story.publisher.name, 'Apple');
+      assert.equal(story.mentions['@id'], item.url);
+      assert(!item.award);
+      const card = main.split('id="neurohub"')[1].split('</article>')[0];
+      assert(card.includes('href="' + story.url + '"'));
+      const text = card.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ');
+      assert(text.includes('Apple featured NeuroHub in ' + story.name));
+    }
   }
 }
 for (const [url, policy] of products) {

@@ -36,6 +36,8 @@ function productData(product: Product, root: URL, canonical: string) {
     };
   }
   if ('storeLinks' in product) {
+    const policy = { '@id': new URL(product.legalPath, root).href };
+    const story = product.story;
     return {
       ...common,
       '@type': product.category === 'game' ? ['VideoGame', 'MobileApplication'] : 'MobileApplication',
@@ -44,7 +46,14 @@ function productData(product: Product, root: URL, canonical: string) {
       operatingSystem: product.platforms,
       applicationCategory: product.applicationCategory,
       sameAs: product.storeLinks.flatMap(link => link.href && !link.disabled ? [link.href] : []),
-      subjectOf: { '@id': new URL(product.legalPath, root).href },
+      subjectOf: story ? [policy, {
+        '@type': 'Article',
+        '@id': story.url,
+        url: story.url,
+        name: story.title.join(' '),
+        publisher: { '@type': 'Organization', name: story.publisher },
+        mentions: { '@id': url },
+      }] : policy,
     };
   }
   return {

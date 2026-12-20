@@ -18,6 +18,11 @@ export type App = {
   gameArt?: string;
   accent: 'coral' | 'gold' | 'violet' | 'blue';
   storeLinks: StoreLink[];
+  story?: {
+    publisher: string;
+    title: [string, string, string];
+    url: string;
+  };
   legalPath: string;
 };
 
@@ -30,7 +35,12 @@ export const apps: App[] = [
     policyDescription: 'Learn how NeuroHub uses optional location access, map coordinates and community ratings to help people find sensory-friendly places.',
     category: 'app',
     description:
-      'Practical tools and resources designed to support neurodivergent users, families, and caregivers.',
+      'Know what to expect before you go. Find sensory-friendly places nearby with ratings from the community.',
+    story: {
+      publisher: 'Apple',
+      title: ['Explore', 'Awesome Indie Apps', 'and Games'],
+      url: 'https://apps.apple.com/ca/story/id1704907835',
+    },
     platforms: ['iOS', 'Android'],
     icon: 'assets/publishing/neurohub.webp',
     accent: 'coral',
