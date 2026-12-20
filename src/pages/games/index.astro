@@ -9,12 +9,12 @@ const mobileGames = apps
   .filter((app) => app.category === 'game')
   .map((app) => ({ ...app, art: app.gameArt ?? app.icon }));
 type Game = (typeof mobileGames)[number] | (typeof upcomingGames)[number];
-const games: Game[] = [...mobileGames, ...upcomingGames];
+const games: Game[] = [...upcomingGames, ...mobileGames];
 ---
 
 <BaseLayout
   title="Mobile Games and Upcoming Steam Simulators"
-  description="Learn fractions with Peko’s Fraction Pizzeria. Manage a saucer in UFO Simulator or a mobile network in Telecom Simulator. Both simulators are coming to Steam."
+  description="Manage a saucer in UFO Simulator or a mobile network in Telecom Simulator, both coming to Steam. Learn fractions with Peko’s Fraction Pizzeria."
   catalogue={games}
 >
   <section class="section container" id="games" aria-labelledby="games-title">

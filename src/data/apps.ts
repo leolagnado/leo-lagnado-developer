@@ -154,3 +154,10 @@ export const apps: App[] = [
     legalPath: 'legal/tersa/',
   },
 ];
+
+// Keep the home page artwork in its original positions. New apps follow the
+// curated entries and games always come last in the legal index.
+const order = new Map(['neurohub', 'tersa', 'quietscript', 'photoname'].map((slug, i) => [slug, i]));
+const rank = (app: App) => order.get(app.slug) ?? order.size;
+export const mobileApps = apps.filter(app => app.category === 'app').sort((a, b) => rank(a) - rank(b));
+export const policyApps = [...mobileApps, ...apps.filter(app => app.category === 'game')];

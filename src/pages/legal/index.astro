@@ -1,15 +1,15 @@
 ---
 import { ArrowUpRight } from '@lucide/astro';
-import { apps } from '../../data/apps';
+import { policyApps } from '../../data/apps';
 import { withBase } from '../../utils/paths';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 ---
 
 <BaseLayout
   title="App Privacy Policies and Terms"
-  description="Find privacy policies, terms and safety notices for NeuroHub, PhotoName, QuietScript, Tersa and Peko’s Fraction Pizzeria."
+  description="Find privacy policies, terms and safety notices for NeuroHub, Tersa, QuietScript, PhotoName and Peko’s Fraction Pizzeria."
   pageType="CollectionPage"
-  policies={apps}
+  policies={policyApps}
 >
   <section class="section legal-overview" id="legal" aria-labelledby="legal-title">
     <div class="container legal-overview-grid">
@@ -18,7 +18,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
         <p>Privacy policies, terms, and safety notices for our apps and games.</p>
       </div>
       <ul class="legal-card-list">
-        {apps.map((app) => (
+        {policyApps.map((app) => (
           <li>
             <a href={withBase(app.legalPath)}>
               <span>{app.name} Legal Policy</span>
