@@ -51,6 +51,7 @@ function productData(product: Product, root: URL, canonical: string) {
         '@id': story.url,
         url: story.url,
         name: story.title.join(' '),
+        datePublished: story.datePublished,
         publisher: { '@type': 'Organization', name: story.publisher },
         mentions: { '@id': url },
       }] : policy,

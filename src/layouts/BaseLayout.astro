@@ -24,6 +24,16 @@ const jsonLd = JSON.stringify(graph).replaceAll('<', '\\u003c');
     <meta name="viewport" content="width=device-width" />
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    <link rel={Astro.props.policyFor ? 'describedby' : 'alternate'} type="text/markdown"
+      href={new URL(Astro.props.policyFor ? 'summary.md' : 'index.md', canonical).href}
+      title={Astro.props.policyFor ? 'Policy summary' : 'Markdown'} />
+    <link rel="describedby" type="text/plain" href={new URL('llms.txt', root).href} title="Site guide" />
+    <link rel="describedby" type="text/plain" href={new URL('llms-full.txt', root).href} title="Full catalogue and policy summaries" />
+    <link rel="describedby" type="application/json" href={new URL('catalog.json', root).href} title="Pepper Plum product catalogue" />
+    <link rel="service-desc" type="application/json" href={new URL('openapi.json', root).href} />
+    <link rel="api-catalog" href={new URL('.well-known/api-catalog', root).href} />
+    <link rel="ai-catalog" type="application/json" href={new URL('.well-known/ai-catalog.json', root).href} />
+    <link rel="describedby" type="application/json" href={new URL('.well-known/agent-skills/index.json', root).href} title="Public reading skill" />
     <meta name="robots" content="max-image-preview:large" />
     <meta property="og:site_name" content={publisherName} />
     <meta property="og:type" content="website" />
@@ -38,6 +48,7 @@ const jsonLd = JSON.stringify(graph).replaceAll('<', '\\u003c');
     <meta name="theme-color" content="#fcf7f2" />
     <link rel="icon" type="image/png" href={withBase('assets/publishing/favicon.png')} />
     <title>{pageTitle}</title>
+    <script src="../scripts/catalogue.ts"></script>
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to content</a>

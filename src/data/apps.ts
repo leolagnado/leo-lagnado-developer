@@ -20,6 +20,7 @@ export type App = {
   storeLinks: StoreLink[];
   story?: {
     publisher: string;
+    datePublished: string;
     title: [string, string, string];
     url: string;
   };
@@ -38,6 +39,8 @@ export const apps: App[] = [
       'Know what to expect before you go. Find sensory-friendly places nearby with ratings from the community.',
     story: {
       publisher: 'Apple',
+      // Publication time of the App Store story, from Apple's Article metadata.
+      datePublished: '2025-08-08T19:38:26Z',
       title: ['Explore', 'Awesome Indie Apps', 'and Games'],
       url: 'https://apps.apple.com/ca/story/id1704907835',
     },
