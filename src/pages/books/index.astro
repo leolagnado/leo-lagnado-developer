@@ -24,19 +24,27 @@ const publicationDate = new Intl.DateTimeFormat('en-CA', { dateStyle: 'long', ti
             <h2 id={`${book.slug}-title`}>{book.title}</h2>
             <p class="book-byline">{bookAuthors.join(' and ')}</p>
             <p>{book.description}</p>
-            <dl class="book-details">
-              <dt>Published</dt>
-              <dd><time datetime={book.datePublished}>{publicationDate.format(new Date(book.datePublished))}</time></dd>
+            <p class="publication"><strong>Published</strong> <time datetime={book.datePublished}>{publicationDate.format(new Date(book.datePublished))}</time></p>
+            <ul class="editions" aria-label={`${book.title} editions`}>
               {book.editions.map(edition => (
-                <>
-                  <dt>{edition.format} ISBN</dt>
-                  <dd>{edition.isbn}</dd>
-                </>
+                <li class="edition">
+                  <div>
+                    <strong>{edition.format}</strong>
+                    <span class="isbn">ISBN {edition.isbn}</span>
+                  </div>
+                  <a
+                    class="button button-secondary"
+                    href={edition.barnesAndNobleUrl}
+                    data-indigo-url={edition.indigoUrl}
+                    data-edition={`${book.title} ${edition.format.toLowerCase()}`}
+                    aria-label={`Find ${book.title} ${edition.format.toLowerCase()} at Barnes & Noble`}
+                  >
+                    <span data-retailer>Barnes &amp; Noble</span>
+                    <ArrowUpRight size={16} aria-hidden="true" />
+                  </a>
+                </li>
               ))}
-            </dl>
-            <a class="button button-secondary" href={book.barnesAndNobleUrl} data-indigo-url={book.indigoUrl} data-book-title={book.title} aria-label={`Find ${book.title} at Barnes & Noble`}>
-              <span data-retailer>Barnes &amp; Noble</span> <ArrowUpRight size={17} aria-hidden="true" />
-            </a>
+            </ul>
           </div>
         </article>
       ))}
@@ -45,24 +53,31 @@ const publicationDate = new Intl.DateTimeFormat('en-CA', { dateStyle: 'long', ti
 </BaseLayout>
 
 <style>
-  .book-details {
-    display: grid;
-    grid-template-columns: max-content auto;
-    gap: .25rem 1.15rem;
-    margin: 1rem 0 1.35rem;
-    font-size: .9rem;
-    font-variant-numeric: tabular-nums;
+  .book-copy { width: 100%; max-width: 27rem; container-type: inline-size; }
+  .book-copy .publication { margin: 0 0 .85rem; font-size: .9rem; }
+  .publication strong { margin-right: .45rem; }
+  .publication strong, .edition strong { color: var(--plum-dark); font-weight: 650; }
+  .editions { width: 100%; list-style: none; margin: 0; padding: 0; }
+  .edition {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: .5rem;
+    border-top: 1px solid var(--rule);
+    padding: .85rem 0;
   }
-  .book-details dt { color: var(--plum-dark); font-weight: 600; }
-  .book-details dd { margin: 0; color: var(--muted); }
+  .isbn { display: block; font-variant-numeric: tabular-nums; color: var(--muted); font-size: .875rem; }
+  .edition .button { margin-left: auto; font-size: .9rem; }
   @media (min-width: 761px) {
     .book-card { grid-template-rows: auto 1fr; }
     .book-copy { display: flex; flex-direction: column; align-items: flex-start; }
     .book-copy .book-byline { margin-bottom: 0; }
-    .book-details { margin-top: auto; }
+    .book-copy .publication { margin-top: auto; }
   }
-  @media (max-width: 22rem) {
-    .book-details { gap: .25rem .65rem; font-size: .85rem; }
+  @container (max-width: 22rem) {
+    .edition .button { padding-inline: .65rem; gap: .25rem; font-size: .825rem; }
+    .isbn { font-size: .8125rem; }
   }
 </style>
 
@@ -81,12 +96,12 @@ const publicationDate = new Intl.DateTimeFormat('en-CA', { dateStyle: 'long', ti
 
       for (const link of document.querySelectorAll<HTMLAnchorElement>('[data-indigo-url]')) {
         const label = link.querySelector('[data-retailer]');
-        const { indigoUrl, bookTitle } = link.dataset;
-        if (!label || !indigoUrl || !bookTitle) continue;
+        const { indigoUrl, edition } = link.dataset;
+        if (!label || !indigoUrl || !edition) continue;
 
         link.href = indigoUrl;
         label.textContent = 'Indigo';
-        link.setAttribute('aria-label', `Find ${bookTitle} at Indigo`);
+        link.setAttribute('aria-label', `Find ${edition} at Indigo`);
       }
     } catch {
       // The static Barnes & Noble links remain available if the lookup fails.

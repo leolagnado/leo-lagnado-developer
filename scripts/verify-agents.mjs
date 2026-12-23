@@ -76,20 +76,28 @@ for (const item of products) {
   assert(files.includes(pathFor(item.image)));
   for (const store of item.stores) assert(doc.includes(store.url) && store.url.startsWith('https:'));
   if (item.category === 'books') {
-    assert(item.stores.length === 2 && doc.includes('Indigo (Canada)'));
+    assert.equal(new Set(item.stores.map(store => store.url)).size, 4);
     const card = booksHtml.split('id="' + item.url.split('#')[1] + '"')[1].split('</article>')[0];
     assert(card.includes('datetime="' + item.datePublished + '"') && doc.includes(item.datePublished));
     assert.deepEqual(item.editions.map(e => e.format), ['Paperback', 'Hardcover']);
     assert.deepEqual(item.editions.flatMap(e => e.storeUrls).sort(), item.stores.map(s => s.url).sort());
-    for (const { format, isbn, storeUrls } of item.editions) {
+    const rows = [...card.matchAll(/<li class="edition"[^>]*>([\s\S]*?)<\/li>/g)].map(m => m[1]);
+    assert.equal(rows.length, item.editions.length);
+    for (const [index, { format, isbn, storeUrls }] of item.editions.entries()) {
       assert(/^97[89][0-9]{10}$/.test(isbn) && !isbns.has(isbn));
       assert.equal([...isbn].reduce((sum, d, i) => sum + Number(d) * (i % 2 ? 3 : 1), 0) % 10, 0);
       isbns.add(isbn);
-      assert(card.includes(isbn) && doc.includes(format + ' ISBN ' + isbn) && full.includes(isbn));
-      for (const url of storeUrls) {
-        const ean = new URL(url).searchParams.get('ean');
-        if (ean) assert.equal(ean, isbn);
-      }
+      assert(doc.includes(format + ' ISBN ' + isbn) && full.includes(isbn));
+      const row = rows[index];
+      assert(row.includes('>' + format + '<') && row.includes('ISBN ' + isbn));
+      assert.equal((row.match(/<a /g) ?? []).length, 1);
+      assert.equal(storeUrls.length, 2);
+      const [bn, indigo] = storeUrls;
+      assert.equal(new URL(bn).hostname, 'www.barnesandnoble.com');
+      assert.equal(new URL(bn).searchParams.get('ean'), isbn);
+      assert.equal(new URL(indigo).hostname, 'www.indigo.ca');
+      assert(row.includes('href="' + bn + '"') && row.includes('data-indigo-url="' + indigo + '"'));
+      assert(row.includes('data-edition="' + item.name + ' ' + format.toLowerCase() + '"'));
     }
   }
   if (item.policy) assert(doc.includes(item.policy) && documents.get(item.policy).includes(item.url));

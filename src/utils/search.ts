@@ -25,26 +25,22 @@ function productData(product: Product, root: URL, canonical: string) {
   };
 
   if ('cover' in product) {
-    const bnIsbn = new URL(product.barnesAndNobleUrl).searchParams.get('ean');
+    const editions = product.editions.map(edition => ({
+      '@type': 'Book',
+      name: product.title,
+      bookFormat: 'https://schema.org/' + edition.format,
+      isbn: edition.isbn,
+      sameAs: [edition.barnesAndNobleUrl, edition.indigoUrl],
+    }));
     return {
       ...common,
       '@type': 'Book',
       datePublished: product.datePublished,
-      // Each ISBN identifies one binding. The two stores can link to different editions.
-      workExample: product.editions.map(({ format, isbn }) => ({
-        '@type': 'Book',
-        name: product.title,
-        bookFormat: 'https://schema.org/' + format,
-        isbn,
-        sameAs: [
-          ...(isbn === bnIsbn ? [product.barnesAndNobleUrl] : []),
-          ...(format === product.indigoFormat ? [product.indigoUrl] : []),
-        ],
-      })),
+      workExample: editions,
       name: product.title,
       author: bookAuthors.map(name => ({ '@type': 'Person', name })),
       image: new URL(product.cover, root).href,
-      sameAs: [product.barnesAndNobleUrl, product.indigoUrl],
+      sameAs: editions.flatMap(edition => edition.sameAs),
     };
   }
   if ('storeLinks' in product) {
