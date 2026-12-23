@@ -53,6 +53,12 @@ function product(item, category) {
   return {
     category, name, description, url, image,
     authors: author?.map(person => person.name),
+    datePublished: item.datePublished,
+    editions: item.workExample?.map(edition => ({
+      format: edition.bookFormat.replace('https://schema.org/', ''),
+      isbn: edition.isbn,
+      storeUrls: edition.sameAs,
+    })),
     platforms: operatingSystem ?? (gamePlatform ? [gamePlatform] : undefined),
     status: creativeWorkStatus,
     stores: (item.sameAs ?? []).map(url => {
@@ -85,9 +91,14 @@ const productText = item => {
   return [
     `## ${link(name, url)}`, description,
     authors && 'By ' + authors.join(' and ') + '.',
+    item.datePublished && 'Published ' + item.datePublished + '.',
+    item.editions?.map(edition => `- ${edition.format} ISBN ${edition.isbn}`).join('\n'),
     status ?? (platforms && 'Available on ' + platforms.join(' and ') + '.'),
     featureText(item),
-    [...stores.map(store => link(store.name, store.url)), policy && link(pages.get(policy).title, policy)]
+    [...stores.map(store => {
+      const edition = item.editions?.find(e => e.storeUrls.includes(store.url));
+      return link(store.name, store.url) + (edition ? ' — ' + edition.format : '');
+    }), policy && link(pages.get(policy).title, policy)]
       .filter(Boolean).map(value => '- ' + value).join('\n'),
   ].filter(Boolean).join('\n\n');
 };
@@ -157,6 +168,8 @@ const record = (properties, required = Object.keys(properties)) => ({ type: 'obj
 const productSchema = record({
   name: string, category: { ...string, enum: sections }, url: uri, description: string, image: uri,
   authors: list(string), platforms: list(string), status: string,
+  datePublished: { ...string, format: 'date' },
+  editions: list(record({ format: string, isbn: { ...string, pattern: '^[0-9]{13}$' }, storeUrls: list(uri) })),
   stores: list(record({ name: string, url: uri })), policy: uri,
   feature: record({ publisher: string, title: string, datePublished: { ...string, format: 'date-time' }, url: uri }),
 }, ['name', 'category', 'url', 'description', 'image', 'stores']);

@@ -4,6 +4,12 @@ export const books = [
   {
     slug: 'catching-fireflies',
     title: 'Catching Fireflies',
+    datePublished: '2020-06-30',
+    editions: [
+      { format: 'Paperback', isbn: '9781777274207' },
+      { format: 'Hardcover', isbn: '9781777274214' },
+    ],
+    indigoFormat: 'Paperback',
     cover: 'assets/publishing/catching-fireflies.webp',
     description: 'A little monster who wants to keep nature all to himself discovers the joy of letting it stay wild.',
     barnesAndNobleUrl: 'https://www.barnesandnoble.com/w/catching-fireflies-celina-lagnado/1137260037?ean=9781777274207',
@@ -12,6 +18,12 @@ export const books = [
   {
     slug: 'moon-pig',
     title: 'Moon Pig',
+    datePublished: '2020-12-01',
+    editions: [
+      { format: 'Paperback', isbn: '9781777274238' },
+      { format: 'Hardcover', isbn: '9781777274245' },
+    ],
+    indigoFormat: 'Hardcover',
     cover: 'assets/publishing/moon-pig.webp',
     description: 'A little pig with a big dream builds a rocket and sets off for the moon.',
     barnesAndNobleUrl: 'https://www.barnesandnoble.com/w/moon-pig-celina-lagnado/1138367582?ean=9781777274238',

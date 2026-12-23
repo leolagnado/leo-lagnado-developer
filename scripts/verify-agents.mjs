@@ -65,6 +65,8 @@ const contents = await read(hidden[3]);
 assert(contents.startsWith(`---\nname: ${skill.name}\ndescription: ${skill.description}\n---\n`));
 assert.equal(skill.digest, 'sha256:' + createHash('sha256').update(contents).digest('hex'));
 
+const booksHtml = await read('books/index.html');
+const isbns = new Set();
 const products = catalog.products;
 for (const item of products) {
   const url = item.url.split('#')[0];
@@ -73,7 +75,23 @@ for (const item of products) {
   assert(doc.includes(item.description) && full.includes(item.description));
   assert(files.includes(pathFor(item.image)));
   for (const store of item.stores) assert(doc.includes(store.url) && store.url.startsWith('https:'));
-  if (item.category === 'books') assert(item.stores.length === 2 && doc.includes('Indigo (Canada)'));
+  if (item.category === 'books') {
+    assert(item.stores.length === 2 && doc.includes('Indigo (Canada)'));
+    const card = booksHtml.split('id="' + item.url.split('#')[1] + '"')[1].split('</article>')[0];
+    assert(card.includes('datetime="' + item.datePublished + '"') && doc.includes(item.datePublished));
+    assert.deepEqual(item.editions.map(e => e.format), ['Paperback', 'Hardcover']);
+    assert.deepEqual(item.editions.flatMap(e => e.storeUrls).sort(), item.stores.map(s => s.url).sort());
+    for (const { format, isbn, storeUrls } of item.editions) {
+      assert(/^97[89][0-9]{10}$/.test(isbn) && !isbns.has(isbn));
+      assert.equal([...isbn].reduce((sum, d, i) => sum + Number(d) * (i % 2 ? 3 : 1), 0) % 10, 0);
+      isbns.add(isbn);
+      assert(card.includes(isbn) && doc.includes(format + ' ISBN ' + isbn) && full.includes(isbn));
+      for (const url of storeUrls) {
+        const ean = new URL(url).searchParams.get('ean');
+        if (ean) assert.equal(ean, isbn);
+      }
+    }
+  }
   if (item.policy) assert(doc.includes(item.policy) && documents.get(item.policy).includes(item.url));
   if (item.status) assert(doc.includes(item.status));
   if (item.platforms?.includes('Steam')) assert(item.status || item.stores.length);

@@ -25,13 +25,25 @@ function productData(product: Product, root: URL, canonical: string) {
   };
 
   if ('cover' in product) {
+    const bnIsbn = new URL(product.barnesAndNobleUrl).searchParams.get('ean');
     return {
       ...common,
       '@type': 'Book',
+      datePublished: product.datePublished,
+      // Each ISBN identifies one binding. The two stores can link to different editions.
+      workExample: product.editions.map(({ format, isbn }) => ({
+        '@type': 'Book',
+        name: product.title,
+        bookFormat: 'https://schema.org/' + format,
+        isbn,
+        sameAs: [
+          ...(isbn === bnIsbn ? [product.barnesAndNobleUrl] : []),
+          ...(format === product.indigoFormat ? [product.indigoUrl] : []),
+        ],
+      })),
       name: product.title,
       author: bookAuthors.map(name => ({ '@type': 'Person', name })),
       image: new URL(product.cover, root).href,
-      // The two retailers can carry different editions of the same work.
       sameAs: [product.barnesAndNobleUrl, product.indigoUrl],
     };
   }

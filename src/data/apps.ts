@@ -36,7 +36,7 @@ export const apps: App[] = [
     policyDescription: 'Learn how NeuroHub uses optional location access, map coordinates and community ratings to help people find sensory-friendly places.',
     category: 'app',
     description:
-      'Know what to expect before you go. Find sensory-friendly places nearby with ratings from the community.',
+      'Explore a more inclusive world with NeuroHub, a collaborative app that lets you find sensory-friendly places nearby and share autism accessibility ratings worldwide. Developed for and in consultation with the autistic community.',
     story: {
       publisher: 'Apple',
       // Publication time of the App Store story, from Apple's Article metadata.

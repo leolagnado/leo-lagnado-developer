@@ -3,6 +3,8 @@ import { ArrowUpRight } from '@lucide/astro';
 import { books, bookAuthors } from '../../data/books';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { withBase } from '../../utils/paths';
+
+const publicationDate = new Intl.DateTimeFormat('en-CA', { dateStyle: 'long', timeZone: 'UTC' });
 ---
 
 <BaseLayout
@@ -22,6 +24,16 @@ import { withBase } from '../../utils/paths';
             <h2 id={`${book.slug}-title`}>{book.title}</h2>
             <p class="book-byline">{bookAuthors.join(' and ')}</p>
             <p>{book.description}</p>
+            <dl class="book-details">
+              <dt>Published</dt>
+              <dd><time datetime={book.datePublished}>{publicationDate.format(new Date(book.datePublished))}</time></dd>
+              {book.editions.map(edition => (
+                <>
+                  <dt>{edition.format} ISBN</dt>
+                  <dd>{edition.isbn}</dd>
+                </>
+              ))}
+            </dl>
             <a class="button button-secondary" href={book.barnesAndNobleUrl} data-indigo-url={book.indigoUrl} data-book-title={book.title} aria-label={`Find ${book.title} at Barnes & Noble`}>
               <span data-retailer>Barnes &amp; Noble</span> <ArrowUpRight size={17} aria-hidden="true" />
             </a>
@@ -31,6 +43,28 @@ import { withBase } from '../../utils/paths';
     </div>
   </section>
 </BaseLayout>
+
+<style>
+  .book-details {
+    display: grid;
+    grid-template-columns: max-content auto;
+    gap: .25rem 1.15rem;
+    margin: 1rem 0 1.35rem;
+    font-size: .9rem;
+    font-variant-numeric: tabular-nums;
+  }
+  .book-details dt { color: var(--plum-dark); font-weight: 600; }
+  .book-details dd { margin: 0; color: var(--muted); }
+  @media (min-width: 761px) {
+    .book-card { grid-template-rows: auto 1fr; }
+    .book-copy { display: flex; flex-direction: column; align-items: flex-start; }
+    .book-copy .book-byline { margin-bottom: 0; }
+    .book-details { margin-top: auto; }
+  }
+  @media (max-width: 22rem) {
+    .book-details { gap: .25rem .65rem; font-size: .85rem; }
+  }
+</style>
 
 <script>
   async function localizeBookLinks() {
